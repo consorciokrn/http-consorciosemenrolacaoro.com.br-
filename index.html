@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Consórcio Sem Enrolação</title>
+<meta name="claude:search" content="Site de simulação e comparação de consórcio: funil em 4 toques, simulador detalhado com parcela, prazo e lance, comparação de taxas entre administradoras, consórcio versus financiamento, lista de administradoras autorizadas pelo Banco Central e envio da simulação pelo WhatsApp. Visual azul e amarelo, com ilustrações de moto, carro, casa, caminhão, serviços e barco. Lembra um comparador de crédito ou marketplace financeiro.">
+<!-- PIXEL DA META: cole aqui o código do Pixel quando o site estiver no domínio oficial -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Montserrat:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: claro, confiante, didático — uma ferramenta de dinheiro que explica enquanto calcula
+   IDEA: a carta de crédito — o resultado aparece como um cartão grande que muda ao vivo
+   PICTURE: a calculadora é a peça principal; o resultado ocupa um campo verde-menta
+   COLOUR and TYPE: preto e branco + menta #ffd23f; Space Grotesk 700 nos números, Inter no texto
+   LAYOUT: metade controles em branco, metade resultado no campo de cor; empilha no celular */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#0b0b0b,#f3f3f3);--mute:light-dark(#555,#a8a8a8);--line:light-dark(#e3e3e3,#262626);--mint:#ffd23f;--field:#ffd23f;--fieldink:#0b0b0b;--blue:#1846ff;--card:light-dark(#f6f6f6,#151515)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:Figtree,Inter,sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,40px)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.mute{color:var(--mute)}
+.small{font-size:13px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #0b0b0b;outline-offset:2px}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-family:Figtree,Inter,system-ui,sans-serif;font-weight:700;line-height:1;color:var(--ink);text-decoration:none}
+.brand svg{width:44px;height:44px;flex:none}
+.brand div{font-family:Montserrat,Inter,sans-serif;line-height:1}.brand small{display:block;font-size:13px;font-weight:600;color:#1846ff}.brand span{display:block;font-size:21px;font-weight:800;letter-spacing:-.5px;margin-top:2px}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500}
+.nav a:hover{background:var(--card)}
+.nav a.cta{background:#1846ff;color:#fff;font-weight:700}
+@media(max-width:700px){.nav a:not(.cta){display:none}}@media(max-width:520px){.nav{display:none}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="logo" viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="#1846ff"/><path d="M60.7 31.4A25 25 0 1 0 60.7 68.6" fill="none" stroke="#ffd23f" stroke-width="13" stroke-linecap="round"/><path d="M40 50H84M74 40l10 10-10 10" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="50" r="7" fill="#fff"/></symbol></defs></svg>
+<header class="top">
+  <a class="brand" href="#funil"><svg><use href="#logo"/></svg><div><small>consórcio</small><span>sem enrolação</span></div></a>
+  <nav class="nav">
+    <a href="#simular">Simular</a><a href="#comparar">Comparar</a><a href="#autorizadas" id="navBc" hidden>Autorizadas</a><a href="#como">Como funciona</a><a href="#duvidas">Dúvidas</a><a class="cta" href="#funil">Quero meu consórcio</a>
+  </nav>
+</header>
+<div class="tstrip"><span>Simulação grátis e sem compromisso</span> • <span>Administradoras autorizadas pelo Banco Central</span> • <span>Sem juros, só taxa de administração</span></div>
+
+<style>
+.tstrip{background:#ffd23f;color:#0b0b0b;text-align:center;font-weight:700;font-size:14px;line-height:1.4;padding:10px max(5vw,16px)}
+.tstrip span{white-space:nowrap}
+@media(max-width:560px){.tstrip span{white-space:normal}}
+.fun{background:radial-gradient(120% 90% at 85% 0%,#4d74ff 0,#1846ff 45%,#0f2fd6 100%);color:#fff;padding:clamp(28px,5vw,64px) max(5vw,16px)}
+.fun .in{max-width:760px;margin:0 auto}
+.fun h1{font-size:clamp(32px,5vw,52px);margin-bottom:10px}
+.fun h1{font-weight:800}
+.trust{list-style:none;padding:0;margin:0 0 26px;display:flex;flex-wrap:wrap;gap:8px}
+.trust li{font-size:14px;font-weight:700;padding:7px 12px 7px 30px;border-radius:999px;background:rgba(255,255,255,.14);position:relative}
+.trust li::before{content:"";position:absolute;left:11px;top:50%;width:11px;height:6px;border-left:2.5px solid #ffd23f;border-bottom:2.5px solid #ffd23f;transform:translateY(-70%) rotate(-45deg)}
+.tiles button small{display:block;font-weight:500;font-size:13px;opacity:.85;margin-top:2px}
+.wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:9;display:flex;align-items:center;gap:8px;background:#25d366;color:#08331a;font-weight:800;text-decoration:none;padding:13px 18px;border-radius:999px;box-shadow:0 12px 28px -10px rgba(0,0,0,.45);min-height:50px}
+.wa svg{width:22px;height:22px}
+.fun h1 em{font-style:normal;background:#ffd23f;color:#0b0b0b;padding:0 .18em;border-radius:8px}
+.fun p.flead{color:#e3e9ff;margin:0 0 22px;max-width:560px}
+.quem{display:flex;align-items:center;gap:14px;margin:0 0 18px;max-width:640px}
+.quem .av{flex:none;width:52px;height:52px;border-radius:50%;background:#ffd23f;color:#0b0b0b;display:flex;align-items:center;justify-content:center;font-family:Montserrat,Figtree,sans-serif;font-weight:800;font-size:24px;border:2.5px solid rgba(255,255,255,.65)}
+.quem p{margin:0;color:#eef2ff;font-size:15.5px;line-height:1.5}
+.quem p b{color:#fff}
+.exs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 8px}
+.exs div{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.3);border-radius:16px;padding:14px 16px}
+.exs span{display:block;font-size:13.5px;font-weight:600;color:#dfe6ff}
+.exs b{display:block;font-family:Figtree,Inter,sans-serif;font-size:clamp(20px,3vw,27px);margin-top:2px;white-space:nowrap}
+.exs b small{font-size:14px;font-weight:600;color:#dfe6ff}
+.exnote{font-size:13px;color:#dfe6ff;margin:0 0 24px;max-width:640px}
+@media(max-width:600px){.exs{grid-template-columns:minmax(0,1fr)}.quem{align-items:flex-start}}
+.prog{display:flex;gap:6px;margin-bottom:18px}.prog i{flex:1;height:6px;border-radius:9px;background:rgba(255,255,255,.25);transition:background .3s}.prog i.on{background:#ffd23f}
+.fstep{display:none}.fstep.on{display:block;animation:up .35s ease}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.fstep h3{font-size:24px;margin-bottom:14px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tiles button,.opts button{min-height:56px;border-radius:16px;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;cursor:pointer;font-weight:700;text-align:left;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.tiles button{flex-direction:column;align-items:stretch;padding:0;overflow:hidden;gap:0;border-width:2px}.tiles button svg{width:100%;height:auto;aspect-ratio:240/140;display:block;transition:transform .35s}.tiles button:hover svg{transform:scale(1.05)}.tiles button>span{padding:12px 14px 14px;font-size:17px}
+.tiles button:hover,.opts button:hover{border-color:#ffd23f}
+.tiles button[aria-pressed=true],.opts button[aria-pressed=true]{background:#ffd23f;color:#0b0b0b;border-color:#ffd23f}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts button{flex-direction:column;align-items:flex-start;gap:2px}.opts button small{font-weight:400;opacity:.8;font-size:13px}
+.pv{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:6px 0}
+.pv b{font-family:Figtree,Inter,system-ui,sans-serif;font-size:clamp(36px,6vw,56px);white-space:nowrap}
+.pv span{color:#e3e9ff}.pv span b{font-size:22px;color:#ffd23f}
+.fun input[type=range]{accent-color:#ffd23f}
+.fun .fld label{color:#fff}
+.fun .fld input,.fun .fld select{width:100%;font-size:16px;padding:12px;border:1.5px solid rgba(255,255,255,.35);border-radius:12px;background:#fff;color:#0b0b0b;min-height:50px}
+.fnav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.fnav button{min-height:50px;border-radius:12px;padding:12px 20px;font-weight:700;cursor:pointer;border:1.5px solid rgba(255,255,255,.5);background:transparent;color:#fff}
+.fnav .go{background:#ffd23f;color:#0b0b0b;border-color:#ffd23f;flex:1;max-width:340px;margin-left:auto}
+.fnav .go:disabled{opacity:.4;cursor:not-allowed}
+.sum{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.3);border-radius:16px;padding:16px;margin-bottom:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}
+.sum div{font-size:13px;color:#dfe6ff}.sum b{display:block;color:#fff;font-size:16px;font-family:Figtree,Inter,system-ui,sans-serif}
+.fun :focus-visible{outline-color:#ffd23f}
+.lg{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:13.5px;line-height:1.45;color:#eef2ff;cursor:pointer}.lg input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:#ffd23f}.lg a{color:#ffd23f}
+.fok{display:none;background:#ffd23f;color:#0b0b0b;border-radius:16px;padding:18px;margin-top:14px}
+.fok a{color:#0b0b0b;font-weight:700;font-size:18px}
+@media(max-width:600px){.tiles,.opts{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles button>span{font-size:15px;padding:10px 12px 12px}}
+</style>
+<section class="fun" id="funil">
+ <div class="in">
+  <h1>Seu consórcio <em>sem enrolação</em></h1>
+  <div class="quem">
+    <div class="av" aria-hidden="true">C</div>
+    <p><b>Consórcio Sem Enrolação</b> — especialistas em consórcio, no mercado desde 2019. Atendemos todo o estado de Rondônia e ajudamos você a escolher o consórcio certo, com transparência e sem enrolação.</p>
+  </div>
+  <p class="flead">Escolha o que quer, quanto pode pagar e a administradora. Em 4 toques você monta sua simulação e fala direto no WhatsApp para atendimento sobre a administradora escolhida.</p>
+  <ul class="trust"><li>Sem juros</li><li>Sem entrada</li><li>Atendimento gratuito</li><li>Você escolhe a administradora</li></ul>
+  <div class="exs" aria-label="Exemplos de parcelas">
+    <div><span>Moto a partir de</span><b>R$ 90<small>/mês</small></b></div>
+    <div><span>Carro a partir de</span><b>R$ 348<small>/mês</small></b></div>
+    <div><span>Imóvel a partir de</span><b>R$ 297<small>/mês</small></b></div>
+  </div>
+  <p class="exnote">Exemplos da tabela pública do Consórcio Gazin, só para você ter uma ideia. O valor exato da sua parcela depende da simulação — carta, prazo e administradora escolhidos.</p>
+  <div class="prog" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+  <div class="fstep on" data-s="0">
+    <h3>1. O que você quer conquistar?</h3>
+    <div class="tiles" id="fTipo"></div>
+  </div>
+  <div class="fstep" data-s="1">
+    <h3>2. Quanto cabe no seu bolso por mês?</h3>
+    <div class="pv"><b id="fParc">—</b><span>carta de até <b id="fCarta">—</b></span></div>
+    <input type="range" id="fRange" aria-label="Parcela mensal">
+    <p class="small" style="color:#dfe6ff;margin:6px 0 0" id="fInfo"></p>
+  </div>
+  <div class="fstep" data-s="2">
+    <h3>3. Tem preferência de administradora?</h3>
+    <div class="opts" id="fAdm"></div>
+  </div>
+  <div class="fstep" data-s="3">
+    <h3>4. Para onde mandamos sua proposta?</h3>
+    <div class="sum" id="fSum"></div>
+    <div class="g2">
+      <div class="fld"><label for="fNome">Seu nome</label><input id="fNome" autocomplete="name"></div>
+      <div class="fld"><label for="fTel">WhatsApp com DDD</label><input id="fTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(69) 9 9999-9999"></div>
+    </div>
+    <div class="fld" style="margin-top:12px"><label for="fQuando">Quando quer usar o crédito?</label><select id="fQuando"><option>O quanto antes (posso dar lance)</option><option>Em até 1 ano</option><option>Em 1 a 3 anos</option><option>Sem pressa, quero investir</option></select></div>
+    <label class="lg"><input type="checkbox" id="fLgpd"><span>Autorizo o Consórcio Sem Enrolação a usar meus dados para me atender e a compartilhá-los com a administradora escolhida e parceiros, só para eu receber propostas, conforme a <a href="#privacidade">Política de Privacidade</a>.</span></label>
+    <p class="small" id="fErr" style="color:#ffb4b4;margin:8px 0 0"></p>
+    <div class="fok" id="fOk"></div>
+  </div>
+  <div class="fnav"><button type="button" id="fBack" hidden>Voltar</button><button type="button" class="go" id="fGo" disabled>Continuar</button></div>
+ </div>
+</section>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:calc(100vh - 70px)}
+.ctrl{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.ctrl h1{font-size:clamp(32px,4.4vw,50px);margin-bottom:10px}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.cats button{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;cursor:pointer;font-weight:600}
+.cats button[aria-pressed=true]{background:#1846ff;border-color:#1846ff;color:#fff}
+.row{margin:18px 0}
+.row label{display:flex;justify-content:space-between;gap:12px;font-weight:600;margin-bottom:6px}
+.row label output{font-family:Figtree,Inter,system-ui,sans-serif;white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:#1846ff;margin:0}
+:root[data-theme=dark] input[type=range]{accent-color:#ffd23f}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) input[type=range]{accent-color:#ffd23f}}
+details.adv{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+details.adv summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fld label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+.fld input{width:100%;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);min-height:44px}
+.res{background:var(--field);color:var(--fieldink);padding:clamp(24px,4vw,56px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:22px}
+.carta{background:#0b0b0b;color:#fff;border-radius:22px;padding:26px;box-shadow:0 24px 50px -24px rgba(0,0,0,.55);position:relative;overflow:hidden}
+.carta::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,#ffd23f 0,#ffd23f00 70%);opacity:.35}
+.carta .k{font-size:14px;opacity:.75}
+.carta .big{font-size:clamp(44px,7vw,76px);margin:4px 0 6px;white-space:nowrap;transition:transform .25s}
+.carta .big.pulse{transform:scale(1.03)}
+.carta .sub{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid #333;padding-top:14px;margin-top:14px}
+.carta .sub b{display:block;font-family:Figtree,Inter,system-ui,sans-serif;font-size:20px;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stats div{border:1.5px solid currentColor;border-radius:14px;padding:12px}
+.stats b{display:block;font-family:Figtree,Inter,system-ui,sans-serif;font-size:clamp(17px,2vw,22px);white-space:nowrap}
+.stats span{font-size:13px}
+.rbtn{min-height:48px;border:0;border-radius:12px;background:#0b0b0b;color:#fff;font-weight:600;padding:12px 18px;cursor:pointer}
+.rbtn{background:var(--blue)}:root[data-theme=dark] .rbtn{background:#ffd23f;color:#0b0b0b}.res .rbtn{background:#0b0b0b!important;color:#fff!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .rbtn{background:#ffd23f;color:#0b0b0b}}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.stats{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="hero" id="simular">
+  <div class="ctrl">
+    <h2 style="font-size:clamp(28px,4vw,42px);margin-bottom:10px">Simulação detalhada</h2>
+    <p class="mute">Escolha o tipo, ajuste o valor e o prazo. A parcela e a comparação com o financiamento mudam na hora.</p>
+    <div class="cats" id="cats" role="group" aria-label="Tipo de consórcio"></div>
+    <div class="fld" style="margin-bottom:6px"><label for="adm">Administradora</label><select id="adm" style="width:100%;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);min-height:44px"></select></div>
+    <p class="small mute" id="admNote" style="margin:4px 0 0"></p>
+    <div class="row"><label for="cred">Valor da carta de crédito <output id="credO"></output></label><input type="range" id="cred"></div>
+    <div class="row"><label for="prazo">Prazo <output id="prazoO"></output></label><input type="range" id="prazo"></div>
+    <div class="row"><label for="lance">Lance que você pode dar (opcional) <output id="lanceO"></output></label><input type="range" id="lance" min="0" max="50" step="5" value="0"></div>
+    <details class="adv">
+      <summary>Ajustar taxas (para consultores)</summary>
+      <div class="g2">
+        <div class="fld"><label for="ta">Taxa de administração total (%)</label><input id="ta" type="number" step="0.5" min="0" inputmode="decimal"></div>
+        <div class="fld"><label for="fr">Fundo de reserva (%)</label><input id="fr" type="number" step="0.5" min="0" inputmode="decimal"></div>
+        <div class="fld"><label for="seg">Seguro (% ao mês)</label><input id="seg" type="number" step="0.01" min="0" inputmode="decimal"></div>
+        <div class="fld"><label for="jur">Juros do financiamento (% ao mês)</label><input id="jur" type="number" step="0.05" min="0" inputmode="decimal"></div>
+      </div>
+      <p class="small mute">Média de mercado = taxa média dos grupos novos nos últimos 12 meses segundo o Banco Central (imóveis 21,19%, carros 15,16%, motos 21,07%, pesados 12,40%). Cada grupo tem sua própria taxa.</p>
+    </details>
+  </div>
+  <div class="res" aria-live="polite">
+    <div class="carta">
+      <div class="k" id="cName">Consórcio</div>
+      <div class="k">Parcela mensal estimada</div>
+      <div class="big num" id="parc">—</div>
+      <div class="k" id="parcLance"></div>
+      <div class="sub">
+        <div><span class="k">Carta de crédito</span><b id="cCred">—</b></div>
+        <div><span class="k">Prazo</span><b id="cPrazo">—</b></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div><b id="sTot">—</b><span>Total pago no consórcio</span></div>
+      <div><b id="sFin">—</b><span>Total pago financiando</span></div>
+      <div><b id="sEco">—</b><span>Você economiza</span></div>
+    </div>
+    <button class="rbtn" onclick="document.getElementById('contato').scrollIntoView({behavior:'smooth'})">Quero essa simulação com um consultor</button>
+    <p class="small" style="margin:0">Simulação ilustrativa, sem valor de proposta. Parcelas podem ser reajustadas anualmente conforme o contrato.</p>
+  </div>
+</section>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap;font-family:Figtree,Inter,system-ui,sans-serif}
+tr.best td{background:color-mix(in srgb,#ffd23f 45%,transparent)}
+tr.sel td:first-child{font-weight:700}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#1846ff;color:#fff;margin-left:6px;white-space:nowrap}
+td .mute{display:block;font-size:13px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<section class="band" id="comparar" style="border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <h2 id="admT">Compare as administradoras</h2>
+    <p class="mute" style="max-width:720px">Mesmo valor de carta e mesmo prazo, com a taxa de referência de cada administradora. A linha destacada é a de menor custo total. A parcela já inclui o seguro estimado da categoria, além da taxa de administração e do fundo de reserva.</p>
+    <table class="stack" id="admTab"><thead><tr><th>Administradora</th><th class="n">Taxa adm.</th><th class="n">Parcela</th><th class="n">Total pago</th></tr></thead><tbody></tbody></table>
+    <p class="small mute" style="margin-top:14px">"Média BC" é a taxa média de administração que cada administradora informou ao Banco Central no segmento (data-base maio/2026); Honda e HS usam regulamento e tabela pública de nov/2026. A taxa exata depende do grupo: confirme na proposta do parceiro antes de fechar. Simulador independente, sem vínculo com as administradoras citadas.</p>
+  </div>
+</section>
+
+
+<style>
+.adm-tools{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 8px}
+.adm-tools input,.adm-tools select{font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);min-height:48px}
+.adm-tools input{flex:1 1 260px}.adm-tools select{flex:0 1 180px}
+.adm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.adm{background:var(--card);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.adm h3{font-size:16px;line-height:1.25}
+.adm .seal{align-self:flex-start;font-size:12px;font-weight:700;background:#ffd23f;color:#0b0b0b;padding:3px 10px;border-radius:999px}
+.adm details{font-size:14px;color:var(--mute)}.adm summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}
+.adm .rbtn{margin-top:auto;min-height:44px;font-size:15px}
+@media(max-width:900px){.adm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.adm-grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="autorizadas" style="border-bottom:1px solid var(--line)" hidden>
+  <div class="wrap">
+    <h2>Administradoras autorizadas pelo Banco Central</h2>
+    <p class="mute" id="bcMeta" style="max-width:760px"></p>
+    <div class="adm-tools"><input id="bcBusca" type="search" placeholder="Buscar pelo nome da administradora" aria-label="Buscar administradora"><select id="bcUf" aria-label="Filtrar por estado"><option value="">Todos os estados</option></select></div>
+    <div class="adm-grid" id="bcGrid"></div>
+    <div style="display:flex;justify-content:center;margin-top:16px"><button type="button" class="rbtn" id="bcMais" hidden>Ver mais</button></div>
+  </div>
+</section>
+<!--ADM-DATA-START--><script type="application/json" id="adm-data">{"atualizado":"","fonte":"Banco Central do Brasil – Relação de Instituições em Funcionamento (Administradoras de Consórcio)","itens":[]}</script><!--ADM-DATA-END-->
+<style>
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px);align-items:center}
+.bars{display:grid;gap:18px}
+.bar .lbl{display:flex;justify-content:space-between;gap:12px;font-weight:600;margin-bottom:6px}
+.bar .lbl span{white-space:nowrap;font-family:Figtree,Inter,system-ui,sans-serif}
+.trk{height:44px;border-radius:10px;background:var(--card);overflow:hidden;display:flex}
+.trk i{display:block;height:100%;transition:width .4s}
+.c1{background:#1846ff}.c2{background:#ffd23f}.c3{background:#8a8a8a}
+:root[data-theme=dark] .c1{background:#f3f3f3}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .c1{background:#f3f3f3}}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.key b{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+@media(max-width:760px){.cmp{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" style="border-bottom:1px solid var(--line)">
+  <div class="wrap cmp">
+    <div>
+      <h2 id="cmpT">Consórcio custa menos que financiar</h2>
+      <p class="mute">No consórcio não há juros: você paga o valor do bem mais a taxa de administração, dividida no prazo. No financiamento, você leva o bem na hora, mas paga juros sobre juros todo mês.</p>
+      <div class="key"><span><b class="c1"></b>Valor do bem</span><span><b class="c2"></b>Taxas do consórcio</span><span><b class="c3"></b>Juros do financiamento</span></div>
+    </div>
+    <div class="bars" id="bars"></div>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px;counter-reset:s}
+.step{background:var(--card);border-radius:18px;padding:22px;position:relative}
+.step svg{width:56px;height:56px;margin-bottom:12px}
+.step h3{font-size:21px;margin-bottom:8px}
+.step p{margin:0;color:var(--mute);font-size:15px}
+.lances{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.lances div{border:1.5px solid var(--line);border-radius:16px;padding:18px}
+.lances b{font-family:Figtree,Inter,system-ui,sans-serif;font-size:19px;display:block;margin-bottom:4px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.lances{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="como">
+  <div class="wrap">
+    <h2>Como funciona, em 4 passos</h2>
+    <p class="mute" style="max-width:680px">Consórcio é um grupo de pessoas que junta dinheiro todo mês. A cada mês, alguém do grupo recebe a carta de crédito para comprar o bem — até que todos sejam atendidos.</p>
+    <div class="steps">
+      <div class="step"><svg viewBox="0 0 56 56"><circle cx="18" cy="22" r="8" fill="#ffd23f" stroke="currentColor" stroke-width="2.5"/><circle cx="38" cy="22" r="8" fill="#ffd23f" stroke="currentColor" stroke-width="2.5"/><path d="M5 46c2-9 8-13 13-13s11 4 13 13M25 46c2-9 8-13 13-13s11 4 13 13" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><h3>Você entra num grupo</h3><p>Escolhe o valor da carta e o prazo. Todos do grupo pagam parcelas mensais.</p></div>
+      <div class="step"><svg viewBox="0 0 56 56"><rect x="8" y="14" width="40" height="30" rx="5" fill="#ffd23f" stroke="currentColor" stroke-width="2.5"/><path d="M8 24h40" stroke="currentColor" stroke-width="2.5"/><circle cx="18" cy="34" r="3" fill="currentColor"/></svg><h3>Paga as parcelas</h3><p>Sem juros. A parcela é o valor do bem mais a taxa de administração, dividida no prazo.</p></div>
+      <div class="step"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="18" fill="#ffd23f" stroke="currentColor" stroke-width="2.5"/><path d="M20 28l6 6 11-12" fill="none" stroke="currentColor" stroke-width="3"/></svg><h3>É contemplado</h3><p>Todo mês há sorteio e lances. Quem é contemplado recebe a carta de crédito.</p></div>
+      <div class="step"><svg viewBox="0 0 56 56"><path d="M10 30l18-16 18 16v16H10z" fill="#ffd23f" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><rect x="23" y="34" width="10" height="12" fill="currentColor"/></svg><h3>Compra o bem</h3><p>Usa a carta para comprar à vista e continua pagando as parcelas até o fim.</p></div>
+    </div>
+    <h3 style="font-size:24px;margin-top:40px">Três jeitos de dar lance</h3>
+    <div class="lances">
+      <div><b>Lance livre</b><span class="mute">Você oferece um valor do próprio bolso. Ganha quem oferecer o maior percentual.</span></div>
+      <div><b>Lance fixo</b><span class="mute">Percentual definido pelo grupo. Se vários oferecem, o desempate costuma ser por sorteio.</span></div>
+      <div><b>Lance embutido</b><span class="mute">Usa parte da própria carta de crédito como lance, sem tirar dinheiro do bolso. A carta recebida fica menor.</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.faq{max-width:820px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:600;font-size:17px;padding:16px 0;min-height:44px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";font-family:Figtree,Inter,system-ui,sans-serif;font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:0 0 18px;color:var(--mute)}
+</style>
+<section class="band" id="duvidas" style="background:var(--card)">
+  <div class="wrap">
+    <h2 style="margin-bottom:18px">Dúvidas frequentes</h2>
+    <div class="faq" id="faq"></div>
+  </div>
+</section>
+
+<style>
+.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+.form{display:grid;gap:14px;max-width:520px}
+.form label{font-weight:600;font-size:14px;display:block;margin-bottom:4px}
+.form input,.form select{width:100%;font-size:16px;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);min-height:48px}
+.ok{background:var(--mint);color:#0b0b0b;border-radius:14px;padding:16px;display:none}
+.ok a{color:#0b0b0b;font-weight:700}
+.ok textarea{width:100%;min-height:120px;margin-top:8px;border-radius:8px;border:1px solid #0b0b0b33;padding:10px;font:14px/1.4 Inter,sans-serif}
+@media(max-width:760px){.lead{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="contato">
+  <div class="wrap lead">
+    <div>
+      <h2>Receba sua simulação com um consultor</h2>
+      <p class="mute">Deixe seu nome e contato. Sua simulação vai junto, e o consultor responde para confirmar os grupos disponíveis, a taxa do grupo escolhido e os próximos passos.</p>
+    </div>
+    <form class="form" id="form" novalidate>
+      <div><label for="nome">Seu nome</label><input id="nome" autocomplete="name" required></div>
+      <div><label for="tel">WhatsApp</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(69) 9 9999-9999" required></div>
+      <div><label for="quando">Quando pretende usar o crédito?</label>
+        <select id="quando"><option>O quanto antes</option><option>Em até 1 ano</option><option>Em 1 a 3 anos</option><option>Sem pressa, quero investir</option></select></div>
+      <label style="display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:13.5px;line-height:1.45;color:var(--mute);cursor:pointer"><input type="checkbox" id="lgpd2" style="width:22px;height:22px;min-height:0;flex:none;margin-top:1px;accent-color:#1846ff"><span>Autorizo o uso dos meus dados para atendimento e o compartilhamento com a administradora escolhida e parceiros, conforme a <a href="#privacidade">Política de Privacidade</a>.</span></label>
+      <button class="rbtn" type="submit">Enviar pelo WhatsApp</button>
+      <p class="small mute" id="err" style="margin:0"></p>
+      <div class="ok" id="ok"></div>
+    </form>
+  </div>
+</section>
+
+<footer class="band small mute" style="border-top:1px solid var(--line)">
+  <div class="wrap" style="padding-bottom:60px;display:grid;gap:18px">
+    <p style="margin:0">Consórcio Sem Enrolação é uma consultoria independente, sem vínculo com as administradoras citadas: ajudamos você a escolher e encaminhamos seu contato para atendimento sobre a administradora escolhida; parcerias e condições são confirmadas antes do fechamento. Simulações ilustrativas, sem valor de proposta. Taxas, prazos e regras de reajuste dependem da administradora e do grupo, autorizados pelo Banco Central.</p>
+    <p style="margin:0">Atendimento online em toda Rondônia · WhatsApp <a href="https://wa.me/5569992515517">(69) 99251-5517</a> · contato.consorciosemenrolacao@gmail.com · Instagram <a href="https://www.instagram.com/consorcio.sem.enrolacao/">@consorcio.sem.enrolacao</a></p>
+    <!-- CNPJ: incluir aqui quando a empresa for registrada -->
+    <div id="privacidade">
+      <b style="color:var(--ink)">Política de Privacidade (resumo)</b>
+      <p style="margin:6px 0 0">Coletamos nome, WhatsApp e as informações da sua simulação (tipo de consórcio, valor, parcela, prazo, administradora e quando pretende usar o crédito) para entender o que você procura e te atender. Com a sua autorização, compartilhamos esses dados com a administradora escolhida e com parceiros, apenas para você receber propostas. Você pode pedir acesso, correção ou exclusão dos seus dados a qualquer momento pelo e-mail contato.consorciosemenrolacao@gmail.com, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018).</p>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" id="wa" href="#funil" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a>
+<script>
+{
+/* ===== CONFIGURE AQUI: seu número de WhatsApp com DDI e DDD, só dígitos. Ex.: 5569999999999 ===== */
+const WHATS = "5569992515517";
+
+const CATS=[
+  {id:"moto",n:"Motos",min:10000,max:120000,st:1000,v:20000,pmin:12,pmax:80,p:60,ta:21.07,fr:2,seg:0.04,j:2.4},
+  {id:"carro",n:"Carros",min:30000,max:400000,st:5000,v:90000,pmin:24,pmax:100,p:80,ta:15.16,fr:2,seg:0.04,j:2.0},
+  {id:"casa",n:"Imóveis",min:100000,max:1500000,st:10000,v:300000,pmin:60,pmax:240,p:200,ta:21.19,fr:1,seg:0.03,j:1.0},
+  {id:"pesados",n:"Caminhões e máquinas",min:100000,max:1000000,st:10000,v:350000,pmin:36,pmax:120,p:100,ta:12.4,fr:2,seg:0.04,j:1.7},
+  {id:"serv",n:"Serviços",min:5000,max:60000,st:1000,v:15000,pmin:12,pmax:48,p:36,ta:20,fr:2,seg:0.05,j:3.5},
+  {id:"nautico",n:"Náutico",min:50000,max:800000,st:10000,v:150000,pmin:36,pmax:120,p:100,ta:16,fr:2,seg:0.04,j:2.0}
+];
+/* Taxas de referência por administradora (taxa de administração total %, fundo de reserva %).
+   r = faixa pública encontrada; fr ausente usa o padrão da categoria. Atualize aqui quando tiver a tabela oficial. */
+const ADM=[
+  {n:"HS Consórcios",x:"Opção de meia parcela até a contemplação. Imóvel: média BC 21,94%; tabela de nov/2026 22% a 23% + 1% FR.",meia:1,s:{casa:{t:22,fr:1,r:"22% (média BC 21,94%)"},carro:{t:15,fr:1,r:"15% + 1% FR (tabela nov/2026)"},pesados:{t:15,fr:1,r:"15% + 1% FR (tabela nov/2026)"}}},
+  {n:"Consórcio Gazin",x:"7 opções: automóveis, motos, imóveis, energia solar, serviços, eletro e náutica. Troca Fácil: seu veículo usado vira lance. Atendimento em todo o estado de Rondônia.",s:{casa:{t:22,r:"até 22% na tabela Gazin (média BC 22,04%)"},carro:{t:16,r:"até 16% na tabela Gazin (média BC 14,69%)"},moto:{t:21,r:"até 21% na tabela Gazin (média BC 20,17%)"},serv:{t:25,r:"até 25% na tabela Gazin (média BC 21,65%)"}}},
+  {n:"Consórcio Nacional Honda",x:"Só produtos Honda. Taxa do regulamento oficial; motos de alta cilindrada: 15%.",s:{moto:{t:23.5,f:n=>n>72?25:23.5,r:"23,5% até 72 meses · 25% em 80 meses (regulamento)"}}},
+  {n:"Sicredi",x:"Cooperativa: é preciso ser associado. Promoções locais podem reduzir a taxa.",s:{casa:{t:11.7,r:"11,7% (média BC, grupos novos)"},carro:{t:9.42,r:"9,42% (média BC)"},moto:{t:10.69,r:"10,69% (média geral BC)"},serv:{t:10.69,r:"10,69% (média geral BC)"},pesados:{t:10.69,r:"10,69% (média geral BC)"}}},
+  {n:"Sicoob",x:"Cooperativa: é preciso ser associado.",s:{carro:{t:8.23,r:"8,23% (média BC)"}}},
+  {n:"BB Consórcios",s:{casa:{t:20.75,r:"20,75% (média BC)"},carro:{t:15.11,r:"15,11% (média BC)"}}},
+  {n:"Santander Consórcios",s:{casa:{t:19.65,r:"19,65% (média BC)"},carro:{t:13.74,r:"13,74% (média BC)"}}},
+  {n:"Porto Consórcio",s:{casa:{t:20.05,fr:0.5,r:"20,05% (média BC) + 0,5% FR"},carro:{t:16.81,fr:2,r:"16,81% (média BC) + 2% FR"}}},
+  {n:"Embracon",s:{casa:{t:20.78,r:"20,78% (média BC)"},carro:{t:15.02,r:"15,02% (média BC)"}}},
+  {n:"Bradesco Consórcios",s:{casa:{t:20.37,r:"20,37% (média BC)"},carro:{t:16.22,r:"16,22% (média BC)"}}},
+  {n:"Itaú Consórcios",x:"Divulga a partir de 10% para clientes com relacionamento.",s:{casa:{t:20.55,r:"20,55% (média BC)"},carro:{t:17.96,r:"17,96% (média BC)"}}},
+  {n:"Ademicon",s:{casa:{t:24.02,r:"24,02% (média BC)"}}},
+  {n:"Rodobens",x:"Divulga a partir de 9,5% (imóvel) e 6,5% (veículos), conforme prazo; sem fundo de reserva.",s:{casa:{t:25.22,fr:0,r:"25,22% (média BC)"},carro:{t:15,fr:0,r:"6,5% a 15% conforme prazo"}}},
+  {n:"Consórcio Yamaha",x:"Só produtos Yamaha.",s:{moto:{t:18.93,r:"18,93% (média BC)"}}},
+  {n:"Consórcio Randon",s:{pesados:{t:14.34,r:"14,34% (média BC)"}}}
+];
+const FAQ=[
+  ["Consórcio tem juros?","Não. Você paga a taxa de administração (remuneração da administradora), o fundo de reserva e, se houver, o seguro. Por isso o custo total costuma ser bem menor que o de um financiamento."],
+  ["Quando eu recebo a carta de crédito?","Quando for contemplado, por sorteio ou lance, em qualquer mês do grupo. Pode ser no primeiro mês ou no último. Quem tem pressa costuma dar lance para aumentar as chances."],
+  ["O que é taxa de administração?","É o valor cobrado pela administradora para organizar o grupo. Ela é um percentual sobre a carta (por exemplo, 15%) diluído em todas as parcelas."],
+  ["O que é fundo de reserva?","Um pequeno percentual que protege o grupo contra atrasos de outros participantes. O que sobrar no fim costuma ser devolvido aos participantes."],
+  ["A parcela muda com o tempo?","Pode mudar. A carta de crédito é reajustada, normalmente uma vez por ano, por um índice (como IPCA ou INCC) ou pela tabela de preço do bem, para manter o poder de compra. A parcela acompanha esse reajuste."],
+  ["Posso usar consórcio como investimento?","Sim, muita gente usa para planejar uma compra futura ou formar patrimônio sem juros. A carta pode ser usada para comprar um bem e, em alguns casos, ser vendida ou transferida, conforme as regras do contrato."],
+  ["E se eu precisar desistir?","Quem desiste costuma receber de volta o valor pago, com descontos previstos no contrato, quando for sorteado como excluído ou ao fim do grupo. Sempre leia as regras antes de assinar."],
+  ["Preciso comprovar renda?","Na contemplação, a administradora analisa seu crédito para liberar a carta, como garantia ao grupo. Para entrar no grupo, a análise costuma ser simples."]
+];
+const $=id=>document.getElementById(id);
+const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:v>=1000?0:2});
+const brl0=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
+const num=el=>{const x=parseFloat(String(el.value).replace(",","."));return isFinite(x)&&x>=0?x:0};
+let cat=CATS[0],last={};
+
+$("cats").innerHTML=CATS.map(c=>`<button type="button" data-id="${c.id}" aria-pressed="false">${c.n}</button>`).join("");
+$("faq").innerHTML=FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("");
+
+function pick(id,keep){
+  cat=CATS.find(c=>c.id===id)||CATS[0];
+  document.querySelectorAll("#cats button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===cat.id));
+  const cr=$("cred"),pz=$("prazo");
+  cr.min=cat.min;cr.max=cat.max;cr.step=cat.st;pz.min=cat.pmin;pz.max=cat.pmax;pz.step=1;
+  if(!keep){cr.value=cat.v;pz.value=cat.p;$("ta").value=cat.ta;$("fr").value=cat.fr;$("seg").value=cat.seg;$("jur").value=cat.j}
+  $("adm").innerHTML=`<option value="">Média de mercado (estimativa)</option>`+ADM.map((a,k)=>a.s[cat.id]?`<option value="${k}">${a.n}</option>`:"").join("");
+  applyAdm();
+}
+const curAdm=()=>{const v=$("adm").value;return v===""?null:ADM[+v]};
+const rate=(a,n)=>{const d=a.s[cat.id];return{t:d.f?d.f(n):d.t,fr:d.fr??cat.fr}};
+function applyAdm(){
+  const a=curAdm(),n=+$("prazo").value;
+  if(a){const r=rate(a,n);$("ta").value=r.t;$("fr").value=r.fr;$("admNote").textContent=`Taxa de referência: ${a.s[cat.id].r}. ${a.x||""}`}
+  else{$("ta").value=cat.ta;$("fr").value=cat.fr;$("admNote").textContent="Escolha uma administradora para usar a taxa dela, ou veja todas comparadas abaixo."}
+  calc();
+}
+function table(C,n,seg,best0){
+  const rows=ADM.filter(a=>a.s[cat.id]).map(a=>{const r=rate(a,n),p=C*(1+(r.t+r.fr)/100)/n+C*seg;return{a,r,p,tot:p*n}}).sort((x,y)=>x.tot-y.tot);
+  const sel=curAdm();
+  $("admT").textContent=rows.length?`Consórcio de ${cat.n.toLowerCase()}: ${rows.length} administradora${rows.length>1?"s":""} comparada${rows.length>1?"s":""}`:"Compare as administradoras";
+  $("admTab").querySelector("tbody").innerHTML=rows.length?rows.map((o,k)=>`<tr class="${k===0&&rows.length>1?"best":""} ${o.a===sel?"sel":""}"><td>${o.a.n}${k===0&&rows.length>1?'<span class="tag">Menor custo</span>':""}${o.a.meia?`<span class="mute">Meia parcela: ${brl(o.p/2)} até contemplar</span>`:""}</td><td class="n">${o.r.t.toLocaleString("pt-BR")}% + ${o.r.fr.toLocaleString("pt-BR")}% FR</td><td class="n">${brl(o.p)}</td><td class="n">${brl0(o.tot)}</td></tr>`).join(""):`<tr><td colspan="4">Ainda não temos taxas de referência para este tipo. O cálculo acima usa a média de mercado.</td></tr>`;
+}
+function calc(){
+  const C=+$("cred").value,n=+$("prazo").value,L=+$("lance").value/100;
+  const ta=num($("ta"))/100,fr=num($("fr"))/100,seg=num($("seg"))/100,i=num($("jur"))/100;
+  const base=C*(1+ta+fr)/n, s=C*seg, parc=base+s, tot=parc*n;
+  const fin=i>0?C*i/(1-Math.pow(1+i,-n)):C/n, totFin=fin*n, eco=totFin-tot;
+  const vl=C*L, parcL=(C*(1+ta+fr)-vl)/n+s;
+  $("credO").textContent=brl0(C);$("prazoO").textContent=n+" meses";
+  $("lanceO").textContent=L?Math.round(L*100)+"% · "+brl0(vl):"sem lance";
+  const A=curAdm();
+  $("cName").textContent="Consórcio de "+cat.n.toLowerCase()+(A?" · "+A.n:"");
+  table(C,n,seg);
+  const p=$("parc");p.textContent=brl(parc);p.classList.add("pulse");setTimeout(()=>p.classList.remove("pulse"),250);
+  $("parcLance").textContent=L?`Com lance de ${brl0(vl)}, a parcela cai para cerca de ${brl(parcL)} após a contemplação.`:(A&&A.meia?`Ou meia parcela de ${brl(parc/2)} até ser contemplado`:"Sem juros · taxas já incluídas");
+  $("cCred").textContent=brl0(C);$("cPrazo").textContent=n+" meses";
+  $("sTot").textContent=brl0(tot);$("sFin").textContent=brl0(totFin);$("sEco").textContent=eco>0?brl0(eco):"—";
+  const mx=Math.max(tot,totFin);
+  $("cmpT").textContent=eco>0?`Você paga ${brl0(eco)} a menos que financiando`:"Compare consórcio e financiamento";
+  $("bars").innerHTML=`
+   <div class="bar"><div class="lbl">Consórcio <span>${brl0(tot)}</span></div><div class="trk"><i class="c1" style="width:${C/mx*100}%"></i><i class="c2" style="width:${(tot-C)/mx*100}%"></i></div></div>
+   <div class="bar"><div class="lbl">Financiamento (${(i*100).toLocaleString("pt-BR")}% a.m.) <span>${brl0(totFin)}</span></div><div class="trk"><i class="c1" style="width:${C/mx*100}%"></i><i class="c3" style="width:${Math.max(0,totFin-C)/mx*100}%"></i></div></div>
+   <p class="small mute" style="margin:0">Financiamento calculado pela tabela Price, sem entrada, com taxa média estimada que você pode ajustar acima.</p>`;
+  last={C,n,parc,tot,totFin,eco,vl,L};
+  try{localStorage.setItem("consorcio-sim",JSON.stringify({id:cat.id,C,n,L:L*100}))}catch(e){}
+}
+$("cats").addEventListener("click",e=>{const b=e.target.closest("button");if(b)pick(b.dataset.id)});
+["cred","lance","ta","fr","seg","jur"].forEach(id=>$(id).addEventListener("input",calc));
+$("prazo").addEventListener("input",()=>{const a=curAdm();if(a&&a.s[cat.id].f){$("ta").value=a.s[cat.id].f(+$("prazo").value)}calc()});
+$("adm").addEventListener("change",applyAdm);
+
+$("form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const nome=$("nome").value.trim(),tel=$("tel").value.trim();
+  if(!nome||tel.replace(/\D/g,"").length<10){$("err").textContent="Preencha seu nome e um WhatsApp com DDD.";return}
+  if(!$("lgpd2").checked){$("err").textContent="Para enviar, marque a autorização de uso dos dados.";return}
+  $("err").textContent="";
+  const msg=`#${cat.n.split(" ")[0].toUpperCase().normalize("NFD").replace(/[̀-ͯ]/g,"")} | Olá! Sou ${nome} (${tel}). Fiz uma simulação de consórcio de ${cat.n.toLowerCase()}${curAdm()?` (${curAdm().n})`:""}:\n• Carta: ${brl0(last.C)}\n• Prazo: ${last.n} meses\n• Parcela estimada: ${brl(last.parc)}${last.L?`\n• Lance pretendido: ${brl0(last.vl)}`:""}\n• Quando quero usar: ${$("quando").value}\nGostaria de receber uma proposta.`;
+  const url=`https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`;
+  const ok=$("ok");ok.style.display="block";
+  ok.innerHTML=`<b>Quase lá!</b> <a href="${url}" target="_blank" rel="noopener">Toque aqui para abrir o WhatsApp</a> e enviar sua simulação.<textarea readonly aria-label="Mensagem da simulação"></textarea><button type="button" class="rbtn" id="cp" style="margin-top:8px">Copiar mensagem</button>`;
+  ok.querySelector("textarea").value=msg;
+  $("cp").onclick=()=>navigator.clipboard.writeText(msg).then(()=>$("cp").textContent="Copiado!").catch(()=>{ok.querySelector("textarea").select()});
+});
+
+/* ===== Funil ===== */
+const G=(id,a,b,v)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${v?0:1}" y2="${v?1:0}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const W=(cx,cy,r)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#16181d"/><circle cx="${cx}" cy="${cy}" r="${r*.58}" fill="url(#rim)"/><circle cx="${cx}" cy="${cy}" r="${r*.2}" fill="#2a2d33"/>`;
+const SH=(cx,cy,rx)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="6" fill="#000" opacity=".28"/>`;
+const ROAD=`<rect y="108" width="240" height="32" fill="#2f3440"/><path d="M0 124h240" stroke="#fff" stroke-width="2.5" stroke-dasharray="16 14" opacity=".55"/>`;
+const SCN={
+moto:`<defs>${G("ms","#ffd29a","#ff8a5c",1)}${G("mb","#ff4b55","#a3121b")}${G("rim","#e9edf2","#8d96a3",1)}</defs>
+<rect width="240" height="140" fill="url(#ms)"/><circle cx="192" cy="42" r="20" fill="#fff4cc" opacity=".85"/>
+<path d="M0 96l40-18 34 10 44-22 48 20 34-12 40 16v30H0z" fill="#e9734f" opacity=".55"/>${ROAD}${SH(122,111,72)}
+${W(72,92,20)}${W(170,92,20)}
+<path d="M72 92l32-20h36l30 20" fill="none" stroke="#3a3f4a" stroke-width="5" stroke-linejoin="round"/>
+<rect x="108" y="72" width="28" height="17" rx="4" fill="#5b6270"/><path d="M118 89l50-4" stroke="#d3d8df" stroke-width="5" stroke-linecap="round"/>
+<path d="M84 60L72 92" stroke="#c4cad3" stroke-width="5" stroke-linecap="round"/>
+<path d="M96 62q12-15 38-11l18 8q-6 13-24 13h-30z" fill="url(#mb)"/><path d="M104 56q12-6 26-4" stroke="#fff" stroke-width="2.5" opacity=".5" fill="none" stroke-linecap="round"/>
+<path d="M132 56q18-5 34 2l-3 6q-14-4-28-2z" fill="#22252b"/><path d="M160 57l24-5-5 10z" fill="url(#mb)"/>
+<path d="M77 55l17-2" stroke="#22252b" stroke-width="4" stroke-linecap="round"/><circle cx="86" cy="64" r="5.5" fill="#fff6cf"/>`,
+carro:`<defs>${G("cs","#d6e8ff","#8db6ff",1)}${G("cb","#3a6bff","#0b2aa8",1)}${G("cw","#e6f3ff","#9cc6f5",1)}${G("rim","#eef1f5","#8d96a3",1)}</defs>
+<rect width="240" height="140" fill="url(#cs)"/><g fill="#7ea4f2" opacity=".55"><rect x="8" y="50" width="22" height="58"/><rect x="34" y="34" width="18" height="74"/><rect x="170" y="44" width="24" height="64"/><rect x="198" y="28" width="16" height="80"/><rect x="216" y="58" width="22" height="50"/></g>${ROAD}${SH(122,112,88)}
+<path d="M38 96l4-16q4-7 16-8l24-2 18-14q6-4 16-4h34q10 0 18 6l16 12 18 4q8 2 8 12v10z" fill="url(#cb)"/>
+<path d="M98 70l12-11q4-3 10-3h14v14z" fill="url(#cw)"/><path d="M138 56h12q8 0 14 6l8 8h-34z" fill="url(#cw)"/>
+<path d="M136 70v24" stroke="#0a2389" stroke-width="1.5"/><path d="M60 74q60-6 136 2" stroke="#fff" stroke-width="2" opacity=".35" fill="none"/>
+<rect x="194" y="78" width="12" height="5" rx="2" fill="#fff6c8"/><rect x="40" y="80" width="7" height="5" rx="2" fill="#ff4d4d"/><rect x="146" y="78" width="8" height="2.5" rx="1" fill="#0a2389"/>
+${W(74,96,15)}${W(176,96,15)}`,
+casa:`<defs>${G("hs","#a9d6ff","#eaf6ff",1)}${G("hr","#e2574c","#a3362f",1)}${G("hw","#dff1ff","#8cc3f2",1)}</defs>
+<rect width="240" height="140" fill="url(#hs)"/><circle cx="206" cy="28" r="14" fill="#ffe27a"/><path d="M0 104q60-14 120-4t120-4v44H0z" fill="#86cc72"/><rect y="114" width="240" height="26" fill="#6db85c"/>
+<path d="M118 140l6-26h14l8 26z" fill="#e8dcc6"/>${SH(130,115,82)}
+<rect x="150" y="34" width="11" height="22" fill="#a3362f"/><rect x="72" y="62" width="108" height="52" fill="#fff7ea"/><rect x="180" y="80" width="40" height="34" fill="#f1e5cf"/><rect x="178" y="76" width="44" height="6" fill="#8b4a3a"/><rect x="186" y="88" width="28" height="26" fill="#c9b99c"/>
+<path d="M60 65l66-36 66 36z" fill="url(#hr)"/><path d="M126 29l66 36" stroke="#fff" stroke-width="2" opacity=".3"/>
+<rect x="117" y="84" width="20" height="30" rx="2" fill="#1846ff"/><circle cx="133" cy="100" r="1.6" fill="#ffd23f"/>
+<rect x="82" y="76" width="24" height="20" fill="url(#hw)" stroke="#fff" stroke-width="3"/><rect x="148" y="76" width="24" height="20" fill="url(#hw)" stroke="#fff" stroke-width="3"/>
+<rect x="36" y="94" width="6" height="20" fill="#7a5235"/><circle cx="39" cy="84" r="17" fill="#4fa35a"/><circle cx="33" cy="78" r="8" fill="#68bb6f" opacity=".7"/>`,
+pesados:`<defs>${G("ps","#ffefc2","#ffcf6e",1)}${G("pc","#ff4b55","#b0141f",1)}${G("pt","#ffffff","#dfe4ec",1)}${G("cw","#e6f3ff","#9cc6f5",1)}${G("rim","#eef1f5","#8d96a3",1)}</defs>
+<rect width="240" height="140" fill="url(#ps)"/><path d="M0 100q50-26 110-12t130-6v26H0z" fill="#e2b453" opacity=".7"/>${ROAD}${SH(120,112,96)}
+<rect x="26" y="50" width="124" height="48" rx="3" fill="url(#pt)"/><rect x="26" y="84" width="124" height="6" fill="#1846ff"/><rect x="26" y="90" width="124" height="3" fill="#ffd23f"/>
+<rect x="152" y="38" width="4" height="18" rx="2" fill="#9aa1ab"/>
+<path d="M150 98V60q0-6 6-6h26q8 0 12 8l10 16 6 2v18z" fill="url(#pc)"/><path d="M160 60h22l10 16h-32z" fill="url(#cw)"/>
+<rect x="202" y="92" width="10" height="6" rx="2" fill="#9aa1ab"/><rect x="204" y="82" width="6" height="4" rx="1.5" fill="#fff6c8"/><path d="M162 82h28" stroke="#7d0d16" stroke-width="1.5"/>
+${W(52,100,12)}${W(80,100,12)}${W(178,100,12)}`,
+serv:`<defs>${G("ss","#a6efe2","#36b9a3",1)}${G("sb","#ffe066","#e3b112",1)}${G("sb2","#4d74ff","#1338c9",1)}</defs>
+<rect width="240" height="140" fill="url(#ss)"/><circle cx="40" cy="34" r="16" fill="#fff4b8" opacity=".9"/>
+<path d="M148 30l52-8 6 4-36 10 12 14-6 1-16-11-20 4-4-3z" fill="#fff"/><path d="M60 26q30-10 70 2" stroke="#fff" stroke-width="2" stroke-dasharray="4 6" fill="none" opacity=".7"/>
+<rect y="112" width="240" height="28" fill="#2a9e8a"/>${SH(124,113,62)}
+<path d="M106 58V46h24v12" fill="none" stroke="#2b2f36" stroke-width="5" stroke-linejoin="round"/><rect x="86" y="58" width="64" height="52" rx="9" fill="url(#sb)"/><rect x="100" y="58" width="6" height="52" fill="#d4a10c"/><rect x="130" y="58" width="6" height="52" fill="#d4a10c"/>
+<circle cx="97" cy="112" r="4" fill="#2b2f36"/><circle cx="139" cy="112" r="4" fill="#2b2f36"/>
+<rect x="152" y="76" width="34" height="34" rx="7" fill="url(#sb2)"/><path d="M162 76v-6h14v6" fill="none" stroke="#2b2f36" stroke-width="4"/>
+<path d="M208 112v-38" stroke="#7a5235" stroke-width="5"/><path d="M208 76q-16-10-28 0q14-4 28 0q-6-16-20-18q16 2 20 18q4-16 20-16q-14 4-20 16q16-6 26 4q-14-8-26-4" fill="#2f8f4e"/>`,
+nautico:`<defs>${G("ns","#bfe6ff","#eef9ff",1)}${G("nw","#2c93dd","#0f4f97",1)}${G("nc","#dff1ff","#8cc3f2",1)}</defs>
+<rect width="240" height="140" fill="url(#ns)"/><circle cx="196" cy="30" r="14" fill="#ffe27a"/><path d="M0 84l30-6 26 6 30-4 40 4" stroke="#9ab9d6" stroke-width="3" fill="none" opacity=".6"/>
+<rect y="90" width="240" height="50" fill="url(#nw)"/>
+<path d="M10 104q50 8 46-6M8 116q60 8 60-12" stroke="#fff" stroke-width="3" fill="none" opacity=".55" stroke-linecap="round"/>
+<path d="M50 92h148q-6 14-28 16H72q-14-4-22-16z" fill="#fff"/><path d="M56 99h138" stroke="#1846ff" stroke-width="4"/>
+<path d="M90 92l10-16h50l16 16z" fill="#f2f5f9"/><path d="M100 76l12-10h28l10 10z" fill="url(#nc)"/><path d="M112 66h28" stroke="#5b6270" stroke-width="2"/>
+<path d="M150 76l16-8" stroke="#9aa1ab" stroke-width="2"/><path d="M60 112q70 10 150-2" stroke="#fff" stroke-width="2.5" opacity=".5" fill="none"/>
+<path d="M150 124q20-6 40 0t40 0" stroke="#fff" stroke-width="2.5" fill="none" opacity=".45"/>`};
+
+const F={s:0,cat:null,parc:0,adm:null};
+const fCred=()=>{const c=F.cat,a=F.adm,n=c.p;const r=a?rate(a,n):{t:c.ta,fr:c.fr};return Math.floor(F.parc*n/(1+(r.t+r.fr)/100+c.seg/100*n)/1000)*1000};
+$("fTipo").innerHTML=CATS.map(c=>`<button type="button" data-id="${c.id}" aria-pressed="false"><svg viewBox="0 0 240 140" aria-hidden="true">${SCN[c.id].replace(/id="(\w+)"/g,`id="${c.id}-$1"`).replace(/url\(#(\w+)\)/g,`url(#${c.id}-$1)`)}</svg><span>${c.n}<small>parcelas a partir de ${brl0(Math.ceil((c.min*(1+(c.ta+c.fr)/100)/c.pmax+c.min*c.seg/100)/10)*10)}</small></span></button>`).join("");
+$("wa").href=`https://wa.me/${WHATS}?text=${encodeURIComponent("Olá! Vim pelo Consórcio Sem Enrolação e quero tirar uma dúvida sobre consórcio.")}`;
+function fShow(){
+  document.querySelectorAll(".fstep").forEach(e=>e.classList.toggle("on",+e.dataset.s===F.s));
+  document.querySelectorAll(".prog i").forEach((e,k)=>e.classList.toggle("on",k<=F.s));
+  $("fBack").hidden=F.s===0;
+  $("fGo").textContent=F.s===3?"Enviar pelo WhatsApp":"Continuar";
+  $("fGo").disabled=F.s===0&&!F.cat;
+  if(F.s===1)fParcUI();
+  if(F.s===2){const list=ADM.filter(a=>a.s[F.cat.id]);
+    $("fAdm").innerHTML=`<button type="button" data-k="" aria-pressed="${!F.adm}">Quero a melhor indicação<small>O consultor escolhe a de menor custo</small></button>`+list.map(a=>`<button type="button" data-k="${ADM.indexOf(a)}" aria-pressed="${F.adm===a}">${a.n}<small>Taxa ${a.s[F.cat.id].r}</small></button>`).join("")}
+  if(F.s===3){$("fSum").innerHTML=[["Quero",F.cat.n],["Parcela até",brl0(F.parc)],["Carta estimada",brl0(fCred())],["Administradora",F.adm?F.adm.n:(F.bc||"Melhor indicação")]].map(([k,v])=>`<div>${k}<b>${v}</b></div>`).join("")}
+}
+function fParcUI(){
+  const c=F.cat,k=(1+(c.ta+c.fr)/100)/c.p+c.seg/100,lo=Math.ceil(c.min*k/10)*10,hi=Math.floor(c.max*k/50)*50,r=$("fRange");
+  r.min=lo;r.max=hi;r.step=c.max>500000?50:10;if(!F.parc||F.parc<lo||F.parc>hi)F.parc=Math.round((c.v*k)/10)*10;r.value=F.parc;fParc();
+}
+function fParc(){F.parc=+$("fRange").value;$("fParc").textContent=brl0(F.parc);$("fCarta").textContent=brl0(fCred());$("fInfo").textContent=`Estimativa em ${F.cat.p} meses com taxa média de mercado. O consultor ajusta prazo e lance para você.`}
+$("fRange").addEventListener("input",fParc);
+$("fTipo").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;F.cat=CATS.find(c=>c.id===b.dataset.id);F.parc=0;F.adm=null;
+  $("fTipo").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));F.s=1;fShow()});
+$("fAdm").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;F.adm=b.dataset.k===""?null:ADM[+b.dataset.k];F.bc=null;F.s=3;fShow()});
+$("fBack").addEventListener("click",()=>{F.s=Math.max(0,F.s-1);fShow()});
+$("fGo").addEventListener("click",()=>{
+  if(F.s<3){F.s++;fShow();return}
+  const nome=$("fNome").value.trim(),tel=$("fTel").value.trim();
+  if(!nome||tel.replace(/\D/g,"").length<10){$("fErr").textContent="Preencha seu nome e um WhatsApp com DDD.";return}
+  if(!$("fLgpd").checked){$("fErr").textContent="Para enviar, marque a autorização de uso dos dados.";return}
+  $("fErr").textContent="";
+  const tag="#"+F.cat.n.split(" ")[0].toUpperCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+  const msg=`${tag} | Olá! Vim pelo Consórcio Sem Enrolação.\n• Nome: ${nome}\n• WhatsApp: ${tel}\n• Quero: consórcio de ${F.cat.n.toLowerCase()}\n• Parcela até: ${brl0(F.parc)}\n• Carta estimada: ${brl0(fCred())}\n• Administradora: ${F.adm?F.adm.n:(F.bc||"quero a melhor indicação")}\n• Quando: ${$("fQuando").value}`;
+  const url=`https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`;
+  const ok=$("fOk");ok.style.display="block";
+  ok.innerHTML=`<a href="${url}" target="_blank" rel="noopener">Abrir o WhatsApp e enviar</a><p style="margin:8px 0 0">Sua mensagem já vai pronta. É só tocar em enviar.</p>`;
+  try{pick(F.cat.id);$("cred").value=fCred();$("adm").value=F.adm?ADM.indexOf(F.adm):"";applyAdm()}catch(e){}
+});
+fShow();
+
+/* ===== Administradoras autorizadas (lista oficial do Banco Central) ===== */
+let BC={itens:[]};try{BC=JSON.parse($("adm-data").textContent)}catch(e){}
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nrm=t=>String(t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const fCnpj=c=>String(c||"").replace(/\D/g,"").padStart(14,"0").replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/,"$1.$2.$3/$4-$5");
+const url0=u=>{u=String(u||"").trim();if(!u)return"";if(!/^https?:\/\//i.test(u))u="https://"+u;return/^https?:\/\/[\w.-]+/i.test(u)?u:""};
+if(BC.itens&&BC.itens.length){
+  $("autorizadas").hidden=false;$("navBc").hidden=false;let lim=24;
+  $("bcUf").innerHTML+=[...new Set(BC.itens.map(a=>a.uf).filter(Boolean))].sort().map(u=>`<option>${esc(u)}</option>`).join("");
+  $("bcMeta").textContent=`${BC.itens.length} administradoras autorizadas a funcionar. Fonte: ${BC.fonte}. Atualizado em ${BC.atualizado}. Toque em uma para receber proposta dela.`;
+  const draw=()=>{const q=nrm($("bcBusca").value),uf=$("bcUf").value;const L=BC.itens.filter(a=>(!uf||a.uf===uf)&&(!q||nrm(a.nome).includes(q)));
+    $("bcGrid").innerHTML=L.slice(0,lim).map(a=>{const w=url0(a.site),t=a.tel?`(${esc(a.ddd)}) ${esc(a.tel)}`:"";return`<article class="adm"><span class="seal">Autorizada pelo Banco Central</span><h3>${esc(a.nome)}</h3><span class="small mute">${esc(a.cidade)}${a.uf?" – "+esc(a.uf):""}</span><details><summary>Ver dados</summary>CNPJ ${esc(fCnpj(a.cnpj))}${t?"<br>Telefone "+t:""}${w?`<br><a href="${esc(w)}" rel="noopener nofollow">Site oficial</a>`:""}</details><button type="button" class="rbtn" data-bc="${esc(a.nome)}">Quero proposta desta</button></article>`}).join("")||'<p class="mute">Nenhuma administradora encontrada com esse nome.</p>';
+    $("bcMais").hidden=L.length<=lim};
+  $("bcBusca").addEventListener("input",()=>{lim=24;draw()});$("bcUf").addEventListener("change",()=>{lim=24;draw()});$("bcMais").addEventListener("click",()=>{lim+=24;draw()});
+  $("bcGrid").addEventListener("click",e=>{const b=e.target.closest("[data-bc]");if(!b)return;F.bc=b.dataset.bc;F.adm=null;F.s=F.cat?3:0;fShow();$("funil").scrollIntoView({behavior:"smooth"})});
+  draw();
+}
+
+let saved=null;try{saved=JSON.parse(localStorage.getItem("consorcio-sim"))}catch(e){}
+if(saved&&CATS.some(c=>c.id===saved.id)){pick(saved.id);$("cred").value=saved.C;$("prazo").value=saved.n;$("lance").value=saved.L||0;calc()}else pick("moto");
+}
+</script>
+</body>
+</html>
