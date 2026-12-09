@@ -19,7 +19,23 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231846ff'/%3E%3Cpath d='M60.7 31.4A25 25 0 1 0 60.7 68.6' fill='none' stroke='%23ffd23f' stroke-width='13' stroke-linecap='round'/%3E%3Cpath d='M40 50H84M74 40l10 10-10 10' fill='none' stroke='%23fff' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='40' cy='50' r='7' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="https://consorciosemenrolacaoro.com.br/apple-touch-icon.png">
 <meta name="claude:search" content="Site de simulação e comparação de consórcio: funil em 4 toques, simulador detalhado com parcela, prazo e lance, comparação de taxas entre administradoras, consórcio versus financiamento, lista de administradoras autorizadas pelo Banco Central e envio da simulação pelo WhatsApp. Visual azul e amarelo, com ilustrações de moto, carro, casa, caminhão, serviços e barco. Lembra um comparador de crédito ou marketplace financeiro.">
-<!-- PIXEL DA META: cole aqui o código do Pixel quando o site estiver no domínio oficial -->
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1398442892197802');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1398442892197802&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Montserrat:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -403,6 +419,7 @@ td .mute{display:block;font-size:13px}
     <div id="privacidade">
       <b style="color:var(--ink)">Política de Privacidade (resumo)</b>
       <p style="margin:6px 0 0">Coletamos nome, WhatsApp e as informações da sua simulação (tipo de consórcio, valor, parcela, prazo, administradora e quando pretende usar o crédito) para entender o que você procura e te atender. Com a sua autorização, compartilhamos esses dados com a administradora escolhida e com parceiros, apenas para você receber propostas. Você pode pedir acesso, correção ou exclusão dos seus dados a qualquer momento pelo e-mail contato.consorciosemenrolacao@gmail.com, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018).</p>
+      <p style="margin:6px 0 0">Usamos o Pixel da Meta (Facebook e Instagram) para medir visitas e contatos vindos dos nossos anúncios e publicações. Ele não recebe seu nome nem seu WhatsApp. Você pode limitar esse uso nas configurações de anúncios da sua conta Meta ou bloqueando cookies de terceiros no navegador.</p>
     </div>
   </div>
 </footer>
@@ -413,6 +430,7 @@ td .mute{display:block;font-size:13px}
 (()=>{const t=document.getElementById("tstrip");if(!t)return;const sp=[...t.querySelectorAll("span")];let k=0;setInterval(()=>{sp[k].classList.remove("on");k=(k+1)%sp.length;sp[k].classList.add("on")},3000)})();
 /* ===== CONFIGURE AQUI: seu número de WhatsApp com DDI e DDD, só dígitos. Ex.: 5569999999999 ===== */
 const WHATS = "5569992515517";
+const px=(ev,d)=>{try{window.fbq&&fbq("track",ev,d||{})}catch(e){}};
 
 const CATS=[
   {id:"moto",n:"Motos",min:10000,max:120000,st:1000,v:20000,pmin:12,pmax:80,p:60,ta:21.07,fr:2,seg:0.04,j:2.4},
@@ -522,7 +540,7 @@ $("form").addEventListener("submit",e=>{
   const msg=`#${cat.n.split(" ")[0].toUpperCase().normalize("NFD").replace(/[̀-ͯ]/g,"")} | Olá! Sou ${nome} (${tel}). Fiz uma simulação de consórcio de ${cat.n.toLowerCase()}${curAdm()?` (${curAdm().n})`:""}:\n• Carta: ${brl0(last.C)}\n• Prazo: ${last.n} meses\n• Parcela estimada: ${brl(last.parc)}${last.L?`\n• Lance pretendido: ${brl0(last.vl)}`:""}\n• Quando quero usar: ${$("quando").value}\nGostaria de receber uma proposta.`;
   const url=`https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`;
   const ok=$("ok");ok.style.display="block";
-  ok.innerHTML=`<b>Quase lá!</b> <a href="${url}" target="_blank" rel="noopener">Toque aqui para abrir o WhatsApp</a> e enviar sua simulação.<textarea readonly aria-label="Mensagem da simulação"></textarea><button type="button" class="rbtn" id="cp" style="margin-top:8px">Copiar mensagem</button>`;
+  ok.innerHTML=`<b>Quase lá!</b> <a href="${url}" target="_blank" rel="noopener" data-px="detalhada">Toque aqui para abrir o WhatsApp</a> e enviar sua simulação.<textarea readonly aria-label="Mensagem da simulação"></textarea><button type="button" class="rbtn" id="cp" style="margin-top:8px">Copiar mensagem</button>`;
   ok.querySelector("textarea").value=msg;
   $("cp").onclick=()=>navigator.clipboard.writeText(msg).then(()=>$("cp").textContent="Copiado!").catch(()=>{ok.querySelector("textarea").select()});
 });
@@ -617,10 +635,12 @@ $("fGo").addEventListener("click",()=>{
   const msg=`${tag} | Olá! Vim pelo Consórcio Sem Enrolação.\n• Nome: ${nome}\n• WhatsApp: ${tel}\n• Quero: consórcio de ${F.cat.n.toLowerCase()}\n• Parcela até: ${brl0(F.parc)}\n• Carta estimada: ${brl0(fCred())}\n• Administradora: ${F.adm?F.adm.n:(F.bc||"quero a melhor indicação")}\n• Quando: ${$("fQuando").value}`;
   const url=`https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`;
   const ok=$("fOk");ok.style.display="block";
-  ok.innerHTML=`<a href="${url}" target="_blank" rel="noopener">Abrir o WhatsApp e enviar</a><p style="margin:8px 0 0">Sua mensagem já vai pronta. É só tocar em enviar.</p>`;
+  ok.innerHTML=`<a href="${url}" target="_blank" rel="noopener" data-px="funil">Abrir o WhatsApp e enviar</a><p style="margin:8px 0 0">Sua mensagem já vai pronta. É só tocar em enviar.</p>`;
   try{pick(F.cat.id);$("cred").value=fCred();$("adm").value=F.adm?ADM.indexOf(F.adm):"";applyAdm()}catch(e){}
 });
 fShow();
+document.addEventListener("click",e=>{const a=e.target.closest("a[data-px],#wa");if(!a)return;if(a.id==="wa")px("Contact",{content_name:"botao_whatsapp"});else px("Lead",{content_name:a.dataset.px,content_category:(F.cat||cat).n})});
+$("fTipo").addEventListener("click",e=>{const b=e.target.closest("button");if(b)px("ViewContent",{content_name:"funil_tipo",content_category:b.dataset.id})});
 
 /* ===== Administradoras autorizadas (lista oficial do Banco Central) ===== */
 let BC={itens:[]};try{BC=JSON.parse($("adm-data").textContent)}catch(e){}
