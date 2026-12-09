@@ -64,12 +64,12 @@ html{scroll-padding-top:72px}
     <a href="#simular">Simular</a><a href="#comparar">Comparar</a><a href="#autorizadas" id="navBc" hidden>Autorizadas</a><a href="#como">Como funciona</a><a href="#duvidas">Dúvidas</a><a class="cta" href="#funil">Quero meu consórcio</a>
   </nav>
 </header>
-<div class="tstrip"><span>Simulação grátis e sem compromisso</span><i aria-hidden="true">•</i><span>Administradoras autorizadas pelo Banco Central</span><i aria-hidden="true">•</i><span>Sem juros, só taxa de administração</span></div>
+<div class="tstrip" id="tstrip"><span class="on">Simulação grátis e sem compromisso</span><i aria-hidden="true">•</i><span>Administradoras autorizadas pelo Banco Central</span><i aria-hidden="true">•</i><span>Sem juros, só taxa de administração</span></div>
 
 <style>
 .tstrip{background:#ffd23f;color:#0b0b0b;text-align:center;font-weight:700;font-size:14px;line-height:1.4;padding:10px max(5vw,16px)}
 .tstrip span{white-space:nowrap}.tstrip i{font-style:normal;margin:0 10px;display:inline-block}
-@media(max-width:560px){.tstrip span{white-space:normal}}
+@media(max-width:560px){.tstrip{min-height:40px}.tstrip i,.tstrip span{display:none}.tstrip span.on{display:inline;animation:tsIn .4s ease}}@keyframes tsIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.tstrip span.on{animation:none}}
 .fun{background:radial-gradient(120% 90% at 85% 0%,#4d74ff 0,#1846ff 45%,#0f2fd6 100%);color:#fff;padding:clamp(28px,5vw,64px) max(5vw,16px)}
 .fun .in{max-width:760px;margin:0 auto}
 .fun h1{font-size:clamp(32px,5vw,52px);margin-bottom:10px}
@@ -260,7 +260,7 @@ tr.best td{background:color-mix(in srgb,#ffd23f 45%,transparent)}
 tr.sel td:first-child{font-weight:700}
 .tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#1846ff;color:#fff;margin-left:6px;white-space:nowrap}
 td .mute{display:block;font-size:13px}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack td:first-child,.stack td[colspan]{padding-inline-start:0;font-weight:700;font-size:15px;padding-bottom:6px}.stack td:first-child::before,.stack td[colspan]::before{content:none}.stack td[colspan]{font-weight:400}.stack tr.best{border-radius:12px;padding-inline:12px}.stack .tag{margin-inline-start:8px}.stack td:first-child .mute{display:block;font-weight:400;font-size:13px}}
 </style>
 <section class="band" id="comparar" style="border-bottom:1px solid var(--line)">
   <div class="wrap">
@@ -410,6 +410,7 @@ td .mute{display:block;font-size:13px}
 <a class="wa" id="wa" href="#funil" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><span class="wal">WhatsApp</span></a>
 <script>
 {
+(()=>{const t=document.getElementById("tstrip");if(!t)return;const sp=[...t.querySelectorAll("span")];let k=0;setInterval(()=>{sp[k].classList.remove("on");k=(k+1)%sp.length;sp[k].classList.add("on")},3000)})();
 /* ===== CONFIGURE AQUI: seu número de WhatsApp com DDI e DDD, só dígitos. Ex.: 5569999999999 ===== */
 const WHATS = "5569992515517";
 
@@ -480,7 +481,7 @@ function table(C,n,seg,best0){
   const rows=ADM.filter(a=>a.s[cat.id]).map(a=>{const r=rate(a,n),p=C*(1+(r.t+r.fr)/100)/n+C*seg;return{a,r,p,tot:p*n}}).sort((x,y)=>x.tot-y.tot);
   const sel=curAdm();
   $("admT").textContent=rows.length?`Consórcio de ${cat.n.toLowerCase()}: ${rows.length} administradora${rows.length>1?"s":""} comparada${rows.length>1?"s":""}`:"Compare as administradoras";
-  $("admTab").querySelector("tbody").innerHTML=rows.length?rows.map((o,k)=>`<tr class="${k===0&&rows.length>1?"best":""} ${o.a===sel?"sel":""}"><td>${o.a.n}${k===0&&rows.length>1?'<span class="tag">Menor custo</span>':""}${o.a.meia?`<span class="mute">Meia parcela: ${brl(o.p/2)} até contemplar</span>`:""}</td><td class="n">${o.r.t.toLocaleString("pt-BR")}% + ${o.r.fr.toLocaleString("pt-BR")}% FR</td><td class="n">${brl(o.p)}</td><td class="n">${brl0(o.tot)}</td></tr>`).join(""):`<tr><td colspan="4">Ainda não temos taxas de referência para este tipo. O cálculo acima usa a média de mercado.</td></tr>`;
+  $("admTab").querySelector("tbody").innerHTML=rows.length?rows.map((o,k)=>`<tr class="${k===0&&rows.length>1?"best":""} ${o.a===sel?"sel":""}"><td>${o.a.n}${k===0&&rows.length>1?'<span class="tag">Menor custo</span>':""}${o.a.meia?`<span class="mute">Meia parcela: ${brl(o.p/2)} até contemplar</span>`:""}</td><td class="n" data-l="Taxa adm.">${o.r.t.toLocaleString("pt-BR")}% + ${o.r.fr.toLocaleString("pt-BR")}% FR</td><td class="n" data-l="Parcela">${brl(o.p)}</td><td class="n" data-l="Total pago">${brl0(o.tot)}</td></tr>`).join(""):`<tr><td colspan="4">Ainda não temos taxas de referência para este tipo. O cálculo acima usa a média de mercado.</td></tr>`;
 }
 function calc(){
   const C=+$("cred").value,n=+$("prazo").value,L=+$("lance").value/100;
