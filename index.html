@@ -18,6 +18,11 @@
 <meta name="theme-color" content="#1846ff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231846ff'/%3E%3Cpath d='M60.7 31.4A25 25 0 1 0 60.7 68.6' fill='none' stroke='%23ffd23f' stroke-width='13' stroke-linecap='round'/%3E%3Cpath d='M40 50H84M74 40l10 10-10 10' fill='none' stroke='%23fff' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='40' cy='50' r='7' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="https://consorciosemenrolacaoro.com.br/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Consórcio">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="claude:search" content="Site de simulação e comparação de consórcio: funil em 4 toques, simulador detalhado com parcela, prazo e lance, comparação de taxas entre administradoras, consórcio versus financiamento, lista de administradoras autorizadas pelo Banco Central e envio da simulação pelo WhatsApp. Visual azul e amarelo, com ilustrações de moto, carro, casa, caminhão, serviços e barco. Lembra um comparador de crédito ou marketplace financeiro.">
 <!-- Meta Pixel Code -->
 <script>
@@ -77,7 +82,7 @@ html{scroll-padding-top:72px}
 <header class="top">
   <a class="brand" href="#funil"><svg><use href="#logo"/></svg><div><small>consórcio</small><span>sem enrolação</span></div></a>
   <nav class="nav">
-    <a href="#simular">Simular</a><a href="#comparar">Comparar</a><a href="#autorizadas" id="navBc" hidden>Autorizadas</a><a href="#como">Como funciona</a><a href="#duvidas">Dúvidas</a><a class="cta" href="#funil">Quero meu consórcio</a>
+    <a href="#simular">Simular</a><a href="#comparar">Comparar</a><a href="#autorizadas" id="navBc" hidden>Autorizadas</a><a href="#como">Como funciona</a><a href="#duvidas">Dúvidas</a><a class="app" href="#" id="navApp" hidden>Baixar app</a><a class="cta" href="#funil">Quero meu consórcio</a>
   </nav>
 </header>
 <div class="tstrip" id="tstrip"><span class="on">Simulação grátis e sem compromisso</span><i aria-hidden="true">•</i><span>Administradoras autorizadas pelo Banco Central</span><i aria-hidden="true">•</i><span>Sem juros, só taxa de administração</span></div>
@@ -96,6 +101,8 @@ html{scroll-padding-top:72px}
 .tiles button small{display:block;font-weight:500;font-size:13px;opacity:.85;margin-top:2px}
 .wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:9;display:flex;align-items:center;gap:8px;background:#25d366;color:#08331a;font-weight:800;text-decoration:none;padding:13px 18px;border-radius:999px;box-shadow:0 12px 28px -10px rgba(0,0,0,.45);min-height:50px}
 .wa svg{width:22px;height:22px}
+.inst{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:9;display:flex;align-items:center;gap:10px;background:#0b0b0b;color:#fff;border-radius:18px;padding:10px 10px 10px 12px;box-shadow:0 12px 28px -10px rgba(0,0,0,.5);max-width:460px;animation:up .35s ease}.inst[hidden]{display:none}.inst svg{width:40px;height:40px;flex:none}.inst div{flex:1;min-width:0;line-height:1.25}.inst b{display:block;font-size:15px}.inst span{display:block;font-size:12.5px;color:#cfd6ff}.inst #instGo{background:#ffd23f;color:#0b0b0b;border:0;border-radius:12px;font-weight:800;padding:10px 14px;min-height:44px;cursor:pointer}.inst #instX{background:none;border:0;color:#cfd6ff;font-size:24px;width:36px;min-height:44px;cursor:pointer}@media(min-width:701px){.inst{right:auto;bottom:calc(16px + env(safe-area-inset-bottom))}}
+.nav a.app{border:1.5px solid #1846ff;color:#1846ff;font-weight:700}
 @media(max-width:700px){.wa{padding:0;width:56px;height:56px;justify-content:center;border-radius:50%}.wa svg{width:28px;height:28px}.wa .wal{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.res p.small,footer .wrap{padding-right:64px}}
 .fun h1 em{font-style:normal;background:#ffd23f;color:#0b0b0b;padding:0 .18em;border-radius:8px}
 .fun p.flead{color:#e3e9ff;margin:0 0 22px;max-width:560px}
@@ -424,6 +431,7 @@ td .mute{display:block;font-size:13px}
   </div>
 </footer>
 
+<div class="inst" id="inst" hidden role="dialog" aria-label="Instalar o app"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#logo"/></svg><div><b>Instale nosso app</b><span id="instTxt">Abra direto da tela inicial, grátis.</span></div><button type="button" id="instGo">Instalar</button><button type="button" id="instX" aria-label="Fechar">×</button></div>
 <a class="wa" id="wa" href="#funil" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><span class="wal">WhatsApp</span></a>
 <script>
 {
@@ -639,6 +647,27 @@ $("fGo").addEventListener("click",()=>{
   try{pick(F.cat.id);$("cred").value=fCred();$("adm").value=F.adm?ADM.indexOf(F.adm):"";applyAdm()}catch(e){}
 });
 fShow();
+/* ===== App instalável ===== */
+(()=>{
+  const live=/consorciosemenrolacaoro\.com\.br$/.test(location.hostname);
+  if(live&&"serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});
+  const st=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+  if(st){px("ViewContent",{content_name:"abriu_app"});return}
+  let dp=null,seen=0;try{seen=+localStorage.getItem("cse-inst")||0}catch(e){}
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!/crios|fxios/i.test(navigator.userAgent);
+  const box=$("inst"),nav=$("navApp");
+  const later=()=>{box.hidden=true;try{localStorage.setItem("cse-inst",Date.now())}catch(e){}};
+  const show=()=>{if(Date.now()-seen<3*864e5)return;setTimeout(()=>{box.hidden=false},12000)};
+  const go=async()=>{
+    if(dp){dp.prompt();const r=await dp.userChoice;if(r.outcome==="accepted"){(()=>{try{window.fbq&&fbq("trackCustom","InstalouApp")}catch(e){}})();box.hidden=true;nav.hidden=true}dp=null;return}
+    if(ios){$("instTxt").innerHTML="Toque em <b style=\"display:inline;font-size:inherit\">Compartilhar</b> e depois em <b style=\"display:inline;font-size:inherit\">Adicionar à Tela de Início</b>.";$("instGo").hidden=true;box.hidden=false}
+  };
+  window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;nav.hidden=false;show()});
+  window.addEventListener("appinstalled",()=>{box.hidden=true;nav.hidden=true});
+  if(ios&&live){nav.hidden=false;show()}
+  $("instGo").addEventListener("click",go);$("instX").addEventListener("click",later);
+  nav.addEventListener("click",e=>{e.preventDefault();go()});
+})();
 document.addEventListener("click",e=>{const a=e.target.closest("a[data-px],#wa");if(!a)return;if(a.id==="wa")px("Contact",{content_name:"botao_whatsapp"});else px("Lead",{content_name:a.dataset.px,content_category:(F.cat||cat).n})});
 $("fTipo").addEventListener("click",e=>{const b=e.target.closest("button");if(b)px("ViewContent",{content_name:"funil_tipo",content_category:b.dataset.id})});
 
