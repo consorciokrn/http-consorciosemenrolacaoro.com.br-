@@ -458,8 +458,8 @@ td .mute{display:block;font-size:13px}
 (()=>{const t=document.getElementById("tstrip");if(!t)return;t.querySelectorAll("[data-ate]").forEach(e=>{if(new Date()>new Date(e.dataset.ate+"T23:59:59-04:00")){const n=e.nextElementSibling;if(n&&n.tagName==="I")n.remove();e.remove()}else t.classList.add("sz-on")});if(!t.querySelector("span.on"))t.querySelector("span").classList.add("on");const sp=[...t.querySelectorAll("span")];let k=0;setInterval(()=>{sp[k].classList.remove("on");k=(k+1)%sp.length;sp[k].classList.add("on")},3000)})();
 /* ===== CONFIGURE AQUI: seu número de WhatsApp com DDI e DDD, só dígitos. Ex.: 5569999999999 ===== */
 const WHATS = "5569992515517";
-/* Cópia de cada simulação enviada para o e-mail (FormSubmit). Depois de ativar, troque o e-mail pelo código que o FormSubmit mandar. */
-const LEAD_MAIL = "contato.consorciosemenrolacao@gmail.com";
+/* Cópia de cada simulação enviada para o e-mail (FormSubmit). Já ativado. */
+const LEAD_MAIL = "3ea56d87d872fc4e9fa7ed113f4004e5"; /* código do FormSubmit para contato.consorciosemenrolacao@gmail.com */
 const saveLead=(origem,d)=>{try{fetch("https://formsubmit.co/ajax/"+LEAD_MAIL,{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(Object.assign({_subject:"Nova simulação: "+(d.Tipo||"")+" – "+(d.Nome||""),_template:"table",_captcha:"false",Origem:origem,Data:new Date().toLocaleString("pt-BR",{timeZone:"America/Porto_Velho"})},d))}).catch(()=>{})}catch(e){}};
 const px=(ev,d)=>{try{window.fbq&&fbq("track",ev,d||{})}catch(e){}};
 
