@@ -93,6 +93,19 @@ html{scroll-padding-top:72px}
 @media(max-width:560px){.tstrip{min-height:40px}.tstrip i,.tstrip span{display:none}.tstrip span.on{display:inline;animation:tsIn .4s ease}}@keyframes tsIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.tstrip span.on{animation:none}}
 .fun{background:radial-gradient(120% 90% at 85% 0%,#4d74ff 0,#1846ff 45%,#0f2fd6 100%);color:#fff;padding:clamp(28px,5vw,64px) max(5vw,16px)}
 .fun .in{max-width:760px;margin:0 auto}
+/* ===== Temporada (Natal até 25/12, Ano Novo até 15/01; depois some sozinho) ===== */
+.fun{position:relative;overflow:hidden}.fun .in{position:relative;z-index:1}
+.ceu{position:absolute;inset:0;pointer-events:none;z-index:0}
+.ceu i{position:absolute;top:-24px;color:#ffd23f;font-style:normal;opacity:.75;animation:cai linear infinite}
+@keyframes cai{to{transform:translateY(110vh) rotate(200deg)}}
+@media(prefers-reduced-motion:reduce){.ceu i{animation:none;top:auto}}
+.festa{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:0 0 14px}.festa[hidden]{display:none}
+.selo{display:inline-block;background:#ffd23f;color:#0b0b0b;font-weight:800;font-size:14px;padding:6px 14px;border-radius:999px;box-shadow:0 6px 18px -8px rgba(0,0,0,.5)}
+.festaTxt{margin:0;font-weight:700;color:#fff;font-size:clamp(15px,2.2vw,18px)}
+.metas{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px}.metas[hidden]{display:none}
+.metas b{width:100%;font-size:14px;color:#e3e9ff}
+.metas button{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:9px 14px;min-height:44px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.metas button:hover,.metas button:focus-visible{background:#ffd23f;color:#0b0b0b;border-color:#ffd23f}
 .fun h1{font-size:clamp(32px,5vw,52px);margin-bottom:10px}
 .fun h1{font-weight:800}
 .trust{list-style:none;padding:0;margin:0 0 26px;display:flex;flex-wrap:wrap;gap:8px}
@@ -148,10 +161,16 @@ html{scroll-padding-top:72px}
 @media(max-width:600px){.tiles,.opts{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles button>span{font-size:15px;padding:10px 12px 12px}}
 </style>
 <section class="fun" id="funil">
+ <div class="ceu" id="ceu" aria-hidden="true"></div>
  <div class="in">
+  <div class="festa" id="festa" hidden>
+   <span class="selo" id="festaSelo"></span>
+   <p class="festaTxt" id="festaTxt"></p>
+  </div>
   <h1>Seu consórcio <em>sem enrolação</em></h1>
 
   <p class="flead">Em 4 toques você monta sua simulação, compara as administradoras e recebe a proposta no WhatsApp.</p>
+  <div class="metas" id="metas" hidden><b>Minha meta para 2027:</b><button type="button" data-meta="moto">🏍️ Moto nova</button><button type="button" data-meta="carro">🚗 Carro novo</button><button type="button" data-meta="casa">🏠 Casa própria</button></div>
   <ul class="trust" style="margin-bottom:18px"><li>Sem juros</li><li>Sem entrada</li><li>Atendimento gratuito</li><li>Você escolhe a administradora</li></ul>
 
   <div class="prog" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
@@ -655,6 +674,19 @@ $("fGo").addEventListener("click",()=>{
   try{pick(F.cat.id);$("cred").value=fCred();$("adm").value=F.adm?ADM.indexOf(F.adm):"";applyAdm()}catch(e){}
 });
 fShow();
+/* ===== Temporada de fim de ano: troca sozinha e some depois de 15/01/2027 ===== */
+(()=>{
+  const now=new Date(),d=x=>new Date(x+"T23:59:59-04:00");
+  let m=null;
+  if(now<=d("2026-12-25"))m={selo:"🎄 Especial de Natal",txt:"Feliz Natal! Presenteie seu futuro: simule sua conquista de 2027."};
+  else if(now<=d("2027-01-15"))m={selo:"🎆 Metas 2027",txt:"2027 chegou: a hora de tirar a meta do papel."};
+  if(!m)return;
+  $("festaSelo").textContent=m.selo;$("festaTxt").textContent=m.txt;$("festa").hidden=false;$("metas").hidden=false;
+  const ceu=$("ceu"),n=innerWidth<700?12:22;let h="";
+  for(let i=0;i<n;i++){const z=8+Math.random()*10;h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;font-size:${z.toFixed(0)}px;animation-duration:${(9+Math.random()*10).toFixed(1)}s;animation-delay:-${(Math.random()*18).toFixed(1)}s;top:${matchMedia("(prefers-reduced-motion: reduce)").matches?(Math.random()*90).toFixed(0)+"%":"-24px"}">★</i>`}
+  ceu.innerHTML=h;
+  $("metas").addEventListener("click",e=>{const b=e.target.closest("button[data-meta]");if(!b)return;const t=$("fTipo").querySelector(`button[data-id="${b.dataset.meta}"]`);if(t){t.click();px("ViewContent",{content_name:"meta2027",content_category:b.dataset.meta});$("funil").scrollIntoView({behavior:"smooth",block:"start"})}});
+})();
 /* ===== App instalável ===== */
 (()=>{
   const live=/consorciosemenrolacaoro\.com\.br$/.test(location.hostname);
