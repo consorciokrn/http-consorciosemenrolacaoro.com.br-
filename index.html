@@ -188,11 +188,11 @@ html{scroll-padding-top:72px}
     <p><b>Consórcio Sem Enrolação</b> — consultores especializados em consórcio. Atendemos todo o estado de Rondônia e ajudamos você a escolher o consórcio certo, com transparência e sem enrolação.</p>
   </div>
   <div class="exs" aria-label="Exemplos de parcelas">
-    <div><span>Moto a partir de</span><b>R$ 90<small>/mês</small></b></div>
-    <div><span>Carro a partir de</span><b>R$ 348<small>/mês</small></b></div>
-    <div><span>Imóvel a partir de</span><b>R$ 297<small>/mês</small></b></div>
+    <div><span>Moto a partir de</span><b><span id="exMoto" style="display:inline;font:inherit;color:inherit">R$ 160</span><small>/mês</small></b></div>
+    <div><span>Carro a partir de</span><b><span id="exCarro" style="display:inline;font:inherit;color:inherit">R$ 370</span><small>/mês</small></b></div>
+    <div><span>Imóvel a partir de</span><b><span id="exCasa" style="display:inline;font:inherit;color:inherit">R$ 540</span><small>/mês</small></b></div>
   </div>
-  <p class="exnote">Exemplos da tabela pública do Consórcio Gazin, só para você ter uma ideia. O valor exato da sua parcela depende da simulação — carta, prazo e administradora escolhidos.</p>
+  <p class="exnote">Menor parcela do nosso simulador: menor carta no prazo mais longo, com a taxa média de mercado informada ao Banco Central. O valor exato da sua parcela depende da carta, do prazo e da administradora escolhidos.</p>
   </div>
  </div>
 </section>
@@ -617,6 +617,7 @@ nautico:`<defs>${G("ns","#bfe6ff","#eef9ff",1)}${G("nw","#2c93dd","#0f4f97",1)}$
 const F={s:0,cat:null,parc:0,adm:null};
 const fCred=()=>{const c=F.cat,a=F.adm,n=c.p;const r=a?rate(a,n):{t:c.ta,fr:c.fr};return Math.floor(F.parc*n/(1+(r.t+r.fr)/100+c.seg/100*n)/1000)*1000};
 $("fTipo").innerHTML=CATS.map(c=>`<button type="button" data-id="${c.id}" aria-pressed="false"><svg viewBox="0 0 240 140" aria-hidden="true">${SCN[c.id].replace(/id="(\w+)"/g,`id="${c.id}-$1"`).replace(/url\(#(\w+)\)/g,`url(#${c.id}-$1)`)}</svg><span>${c.n}<small>parcelas a partir de ${brl0(Math.ceil((c.min*(1+(c.ta+c.fr)/100)/c.pmax+c.min*c.seg/100)/10)*10)}</small></span></button>`).join("");
+try{[["moto","exMoto"],["carro","exCarro"],["casa","exCasa"]].forEach(([id,el])=>{const c=CATS.find(x=>x.id===id);$(el).textContent=brl0(Math.ceil((c.min*(1+(c.ta+c.fr)/100)/c.pmax+c.min*c.seg/100)/10)*10)})}catch(e){}
 $("wa").href=`https://wa.me/${WHATS}?text=${encodeURIComponent("Olá! Vim pelo Consórcio Sem Enrolação e quero tirar uma dúvida sobre consórcio.")}`;
 function fShow(){
   document.querySelectorAll(".fstep").forEach(e=>e.classList.toggle("on",+e.dataset.s===F.s));
