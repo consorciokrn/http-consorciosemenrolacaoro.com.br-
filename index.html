@@ -460,7 +460,8 @@ td .mute{display:block;font-size:13px}
 const WHATS = "5569992515517";
 /* Cópia de cada simulação para contato.consorciosemenrolacao@gmail.com (Web3Forms; a chave é pública por natureza). */
 const LEAD_KEY = "f1ee4276-6ed0-404b-ace7-5e7a128fd567";
-const saveLead=(origem,d)=>{try{fetch("https://api.web3forms.com/submit",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(Object.assign({access_key:LEAD_KEY,subject:"Nova simulação: "+(d.Tipo||"")+" – "+(d.Nome||""),from_name:"Site Consórcio Sem Enrolação",botcheck:false,Origem:origem,Data:new Date().toLocaleString("pt-BR",{timeZone:"America/Porto_Velho"})},d))}).catch(()=>{})}catch(e){}};
+let lastLead="",lastLeadT=0;
+const saveLead=(origem,d)=>{const k=origem+JSON.stringify(d);if(k===lastLead&&Date.now()-lastLeadT<120000)return;lastLead=k;lastLeadT=Date.now();try{fetch("https://api.web3forms.com/submit",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(Object.assign({access_key:LEAD_KEY,subject:"Nova simulação: "+(d.Tipo||"")+" – "+(d.Nome||""),from_name:"Site Consórcio Sem Enrolação",botcheck:false,Origem:origem,Data:new Date().toLocaleString("pt-BR",{timeZone:"America/Porto_Velho"})},d))}).catch(()=>{})}catch(e){}};
 const px=(ev,d)=>{try{window.fbq&&fbq("track",ev,d||{})}catch(e){}};
 
 const CATS=[
