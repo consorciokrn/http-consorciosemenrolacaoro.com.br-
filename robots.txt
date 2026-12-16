@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://consorciosemenrolacaoro.com.br/sitemap.xml
