@@ -73,6 +73,10 @@ html{scroll-padding-top:72px}
 var s=document.createElement("script");s.async=true;s.src="https://tracker.metricool.com/resources/be.js";
 s.onload=function(){try{beTracker.t({hash:"f15abe184564898ccb3eebd31af406d7"})}catch(e){}};document.head.appendChild(s)})();
 </script>
+<script>
+/* Quem chega pelo anúncio (utm_source=meta) vê uma primeira tela mais direta */
+try{const q=new URLSearchParams(location.search);if(q.get("utm_source")==="meta"){document.documentElement.classList.add("ad");if(q.get("utm_campaign")==="moto420")document.documentElement.classList.add("ad-moto")}}catch(e){}
+</script>
 </head>
 <body>
 
@@ -168,6 +172,15 @@ s.onload=function(){try{beTracker.t({hash:"f15abe184564898ccb3eebd31af406d7"})}c
 .fok{display:none;background:#ffd23f;color:#0b0b0b;border-radius:16px;padding:18px;margin-top:14px}
 .fok a{color:#0b0b0b;font-weight:700;font-size:18px}
 @media(max-width:600px){.fun .festaTxt,.fun .metas{display:none}.fun .festa{margin-bottom:10px}.fun .flead{font-size:15.5px;margin-bottom:12px}.fun .trust{margin-bottom:16px;gap:6px}.fun .trust li{font-size:13px;padding:5px 10px 5px 28px}.tiles,.opts{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles button>span{font-size:15px;padding:10px 12px 12px}}
+/* ===== Chegada pelo anúncio ===== */
+.adonly{display:none}
+.ad .tstrip,.ad .ceu,.ad .fun .festa,.ad .fun .metas,.ad .fun .trust,.ad .fun .flead:not(.adonly){display:none}
+.ad .fun .flead.adonly{display:block;margin-bottom:16px}
+.ad .fun{padding-top:20px}.ad .fun h1{font-size:clamp(27px,4.4vw,44px);margin-bottom:8px}
+.ad .prog{margin-bottom:14px}.ad .fstep h3{font-size:22px;margin-bottom:12px}
+@media(max-width:600px){.ad .tiles button svg{aspect-ratio:240/104}.ad .tiles button>span{padding:8px 12px 10px;font-size:16px}}
+@media(max-width:700px){.ad .fnav{padding-right:66px}}
+.adpic{display:none}.ad-moto .adpic{display:block;border-radius:16px;overflow:hidden;margin:0 0 14px;max-width:420px}.adpic svg{width:100%;height:auto;aspect-ratio:240/74;display:block}
 </style>
 <section class="fun" id="funil">
  <div class="ceu" id="ceu" aria-hidden="true"></div>
@@ -179,6 +192,7 @@ s.onload=function(){try{beTracker.t({hash:"f15abe184564898ccb3eebd31af406d7"})}c
   <h1>Seu consórcio <em>sem enrolação</em></h1>
 
   <p class="flead">Em 4 toques você monta sua simulação, compara as administradoras e recebe a proposta no WhatsApp.</p>
+  <p class="flead adonly">Sem juros: você paga só taxa de administração. A simulação é grátis e leva 4 passos.</p>
   <div class="metas" id="metas" hidden><b>Minha meta para 2027:</b><button type="button" data-meta="moto">🏍️ Moto nova</button><button type="button" data-meta="carro">🚗 Carro novo</button><button type="button" data-meta="casa">🏠 Casa própria</button></div>
   <ul class="trust" style="margin-bottom:18px"><li>Sem juros</li><li>Sem entrada</li><li>Atendimento gratuito</li><li>Você escolhe a administradora</li></ul>
 
@@ -188,6 +202,7 @@ s.onload=function(){try{beTracker.t({hash:"f15abe184564898ccb3eebd31af406d7"})}c
     <div class="tiles" id="fTipo"></div>
   </div>
   <div class="fstep" data-s="1">
+    <div class="adpic" id="adPic" aria-hidden="true"></div>
     <h3>2. Quanto cabe no seu bolso por mês?</h3>
     <div class="pv"><b id="fParc">—</b><span>carta de até <b id="fCarta">—</b></span></div>
     <input type="range" id="fRange" aria-label="Parcela mensal">
@@ -679,6 +694,24 @@ $("fGo").addEventListener("click",()=>{
   try{pick(F.cat.id);$("cred").value=fCred();$("adm").value=F.adm?ADM.indexOf(F.adm):"";applyAdm()}catch(e){}
 });
 fShow();
+/* ===== Chegada pelo anúncio e medição das etapas ===== */
+(()=>{
+  let mexeu=false,dados=false;
+  const comecou=()=>{if(mexeu||!F.cat)return;mexeu=true;px("ViewContent",{content_name:"funil_tipo",content_category:F.cat.id})};
+  $("fTipo").addEventListener("click",e=>{if(e.target.closest("button"))mexeu=true});
+  $("fRange").addEventListener("input",comecou);
+  $("fGo").addEventListener("click",comecou);
+  const naEtapa4=()=>{if(F.s===3&&!dados){dados=true;try{window.fbq&&fbq("trackCustom","ChegouNosDados",{content_category:F.cat?F.cat.id:""})}catch(e){}}};
+  $("funil").addEventListener("click",()=>setTimeout(naEtapa4,0));
+  if(document.documentElement.classList.contains("ad"))$("fTipo").querySelectorAll("svg").forEach(v=>v.setAttribute("preserveAspectRatio","xMidYMid slice"));
+  if(document.documentElement.classList.contains("ad-moto")){
+    const b=$("fTipo").querySelector('button[data-id="moto"]');
+    F.cat=CATS.find(c=>c.id==="moto");F.parc=420;F.s=1;b.setAttribute("aria-pressed","true");
+    $("adPic").innerHTML=b.querySelector("svg").outerHTML.replace(/moto-(\w+)/g,"admoto-$1").replace('viewBox="0 0 240 140"','viewBox="0 46 240 74"');
+    document.querySelector("#funil h1").innerHTML="Sua moto <em>sem enrolação</em>";
+    fShow();
+  }
+})();
 /* ===== Temporada de fim de ano: troca sozinha e some depois de 15/01/2027 ===== */
 (()=>{
   const now=new Date(),d=x=>new Date(x+"T23:59:59-04:00");
