@@ -196,7 +196,7 @@ try{const q=new URLSearchParams(location.search);if(q.get("utm_source")==="meta"
   <h1>Seu consórcio <em>sem enrolação</em></h1>
 
   <p class="flead">Em 4 toques você monta sua simulação, compara as administradoras e recebe a proposta no WhatsApp.</p>
-  <p class="flead adonly">Sem juros: você paga só taxa de administração. A simulação é grátis e leva 4 passos.</p>
+  <p class="flead adonly">Sem juros. Você paga taxa de administração, e tudo já entra na conta. A simulação é grátis e leva 4 passos.</p>
   <div class="metas" id="metas" hidden><b>Minha meta para 2027:</b><button type="button" data-meta="moto">🏍️ Moto nova</button><button type="button" data-meta="carro">🚗 Carro novo</button><button type="button" data-meta="casa">🏠 Casa própria</button></div>
   <ul class="trust" style="margin-bottom:18px"><li>Sem juros</li><li>Sem entrada</li><li>Atendimento gratuito</li><li>Você escolhe a administradora</li></ul>
 
@@ -303,7 +303,7 @@ details.adv summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;
         <div class="fld"><label for="ta">Taxa de administração total (%)</label><input id="ta" type="number" step="0.5" min="0" inputmode="decimal"></div>
         <div class="fld"><label for="fr">Fundo de reserva (%)</label><input id="fr" type="number" step="0.5" min="0" inputmode="decimal"></div>
         <div class="fld"><label for="seg">Seguro (% ao mês)</label><input id="seg" type="number" step="0.01" min="0" inputmode="decimal"></div>
-        <div class="fld"><label for="jur">Juros do financiamento (% ao mês)</label><input id="jur" type="number" step="0.05" min="0" inputmode="decimal"></div>
+        <div class="fld"><label for="jur">Juros do financiamento (% ao mês)</label><input id="jur" type="number" step="0.01" min="0" inputmode="decimal"></div>
       </div>
       <p class="small mute">Média de mercado = taxa média dos grupos novos nos últimos 12 meses segundo o Banco Central (imóveis 21,19%, carros 15,16%, motos 21,07%, pesados 12,40%). Cada grupo tem sua própria taxa.</p>
     </details>
@@ -321,11 +321,11 @@ details.adv summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;
     </div>
     <div class="stats">
       <div><b id="sTot">—</b><span>Total pago no consórcio</span></div>
-      <div><b id="sFin">—</b><span>Total pago financiando</span></div>
-      <div><b id="sEco">—</b><span>Você economiza</span></div>
+      <div><b id="sFin">—</b><span>Total financiando em <span id="sFinN">—</span> meses</span></div>
+      <div><b id="sEco">—</b><span>Diferença estimada</span></div>
     </div>
     <button class="rbtn" onclick="document.getElementById('contato').scrollIntoView({behavior:'smooth'})">Quero essa simulação com um consultor</button>
-    <p class="small" style="margin:0">Simulação ilustrativa, sem valor de proposta. Parcelas podem ser reajustadas anualmente conforme o contrato.</p>
+    <p class="small" style="margin:0">Simulação ilustrativa, sem valor de proposta. Os totais não incluem o reajuste anual da carta e da parcela.</p>
   </div>
 </section>
 
@@ -345,7 +345,7 @@ td .mute{display:block;font-size:13px}
     <h2 id="admT">Compare as administradoras</h2>
     <p class="mute" style="max-width:720px">Mesmo valor de carta e mesmo prazo, com a taxa de referência de cada administradora. A linha destacada é a de menor custo total. A parcela já inclui o seguro estimado da categoria, além da taxa de administração e do fundo de reserva.</p>
     <table class="stack" id="admTab"><thead><tr><th>Administradora</th><th class="n">Taxa adm.</th><th class="n">Parcela</th><th class="n">Total pago</th></tr></thead><tbody></tbody></table>
-    <p class="small mute" style="margin-top:14px">Taxa de administração: média das cotas de cada administradora no segmento, com base nos arquivos do Banco Central (imóveis, agosto/2026; demais, junho/2026). Em caminhões, a HS usa a tabela pública dela, de nov/2026. Fundo de reserva e seguro são estimativas. A taxa exata depende do grupo: confirme na proposta do parceiro antes de fechar. Simulador independente, sem vínculo com as administradoras citadas.</p>
+    <p class="small mute" style="margin-top:14px">Taxa de administração: média das cotas de cada administradora no segmento, com base nos arquivos do Banco Central (imóveis, agosto/2026; demais, junho/2026). Em caminhões, a HS usa a tabela pública dela, de nov/2026. Fundo de reserva e seguro são estimativas. A taxa exata depende do grupo: confirme na proposta antes de fechar.</p>
   </div>
 </section>
 
@@ -382,6 +382,7 @@ td .mute{display:block;font-size:13px}
 .c1{background:#1846ff}.c2{background:#ffd23f}.c3{background:#8a8a8a}
 :root[data-theme=dark] .c1{background:#f3f3f3}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .c1{background:#f3f3f3}}
+.falta{border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;font-size:15px;line-height:1.5}.falta ul{margin:8px 0 0;padding-left:20px;display:grid;gap:8px}
 .key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
 .key b{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 @media(max-width:760px){.cmp{grid-template-columns:minmax(0,1fr)}}
@@ -389,8 +390,8 @@ td .mute{display:block;font-size:13px}
 <section class="band" style="border-bottom:1px solid var(--line)">
   <div class="wrap cmp">
     <div>
-      <h2 id="cmpT">Consórcio custa menos que financiar</h2>
-      <p class="mute">No consórcio não há juros: você paga o valor do bem mais a taxa de administração, dividida no prazo. No financiamento, você leva o bem na hora, mas paga juros sobre juros todo mês.</p>
+      <h2 id="cmpT">Consórcio ou financiamento?</h2>
+      <p class="mute">No consórcio não há juros: você paga o valor do bem, a taxa de administração, o fundo de reserva e o seguro, quando houver. No financiamento, você leva o bem na hora e paga juros. Quem tem pressa costuma financiar; quem pode esperar costuma pagar menos no consórcio.</p>
       <div class="key"><span><b class="c1"></b>Valor do bem</span><span><b class="c2"></b>Taxas do consórcio</span><span><b class="c3"></b>Juros do financiamento</span></div>
     </div>
     <div class="bars" id="bars"></div>
@@ -475,7 +476,7 @@ td .mute{display:block;font-size:13px}
 
 <footer class="band small mute" style="border-top:1px solid var(--line)">
   <div class="wrap" style="padding-bottom:60px;display:grid;gap:18px">
-    <p style="margin:0">Consórcio Sem Enrolação é uma consultoria independente, sem vínculo com as administradoras citadas: ajudamos você a escolher e encaminhamos seu contato para atendimento sobre a administradora escolhida; parcerias e condições são confirmadas antes do fechamento. Simulações ilustrativas, sem valor de proposta. Taxas, prazos e regras de reajuste dependem da administradora e do grupo, autorizados pelo Banco Central.</p>
+    <p style="margin:0">Consórcio Sem Enrolação é uma consultoria independente. Não somos a administradora: comparamos as opções com você e encaminhamos seu contato a um parceiro que atende a administradora escolhida. As condições são confirmadas na proposta, antes do fechamento. Simulações ilustrativas, sem valor de proposta. Taxas, prazos e regras de reajuste dependem da administradora e do grupo, autorizados pelo Banco Central.</p>
     <p style="margin:0">Atendimento online em toda Rondônia: <a href="/porto-velho/">Porto Velho</a>, <a href="/ji-parana/">Ji-Paraná</a>, <a href="/ariquemes/">Ariquemes</a>, <a href="/vilhena/">Vilhena</a>, <a href="/cacoal/">Cacoal</a>, <a href="/rolim-de-moura/">Rolim de Moura</a>, <a href="/jaru/">Jaru</a>, <a href="/guajara-mirim/">Guajará-Mirim</a> e região · WhatsApp <a href="https://wa.me/5569992515517">(69) 99251-5517</a> · contato.consorciosemenrolacao@gmail.com · Instagram <a href="https://www.instagram.com/consorcio.sem.enrolacao/">@consorcio.sem.enrolacao</a></p>
     <!-- CNPJ: incluir aqui quando a empresa for registrada -->
     <p style="margin:0" id="privacidade"><a href="/privacidade/">Política de Privacidade</a> · Seus dados são usados só para te atender, conforme a LGPD.</p>
@@ -504,13 +505,15 @@ const saveLead=async(origem,d)=>{const k=origem+JSON.stringify(d);if(k===lastLea
 const statusEnvio=(el,q)=>{el.textContent="Enviando sua simulação…";return q.then(ok=>{el.textContent=ok?"✅ Recebemos sua simulação. Quer adiantar? Abra o WhatsApp: a mensagem já vai pronta.":"⚠️ Não conseguimos registrar aqui. Toque no link e envie pelo WhatsApp: a mensagem já vai pronta.";el.parentNode.scrollIntoView({behavior:"instant",block:"nearest"})})};
 const px=(ev,d)=>{try{window.fbq&&fbq("track",ev,d||{})}catch(e){}};
 
+/* j = juros do financiamento (% a.m.), fm = prazo máximo comum do financiamento (meses).
+   bc:1 = Banco Central, veículos pessoa física, out/2026 (1,97% a.m., série 25471). bc:2 = Banco Central, imobiliário, out/2026 (10,69% a.a. = 0,85% a.m.). Sem bc = estimativa nossa. */
 const CATS=[
-  {id:"moto",n:"Motos",min:10000,max:120000,st:1000,v:20000,pmin:12,pmax:80,p:60,ta:21.07,fr:2,seg:0.04,j:2.4},
-  {id:"carro",n:"Carros",min:30000,max:400000,st:5000,v:90000,pmin:24,pmax:100,p:80,ta:15.16,fr:2,seg:0.04,j:2.0},
-  {id:"casa",n:"Imóveis",min:100000,max:1500000,st:10000,v:300000,pmin:60,pmax:240,p:200,ta:21.19,fr:1,seg:0.03,j:1.0},
-  {id:"pesados",n:"Caminhões e máquinas",min:100000,max:1000000,st:10000,v:350000,pmin:36,pmax:120,p:100,ta:12.4,fr:2,seg:0.04,j:1.7},
-  {id:"serv",n:"Serviços",min:5000,max:60000,st:1000,v:15000,pmin:12,pmax:48,p:36,ta:20,fr:2,seg:0.05,j:3.5},
-  {id:"nautico",n:"Náutico",min:50000,max:800000,st:10000,v:150000,pmin:36,pmax:120,p:100,ta:16,fr:2,seg:0.04,j:2.0}
+  {id:"moto",n:"Motos",min:10000,max:120000,st:1000,v:20000,pmin:12,pmax:80,p:60,ta:21.07,fr:2,seg:0.04,j:1.97,fm:48,bc:1},
+  {id:"carro",n:"Carros",min:30000,max:400000,st:5000,v:90000,pmin:24,pmax:100,p:80,ta:15.16,fr:2,seg:0.04,j:1.97,fm:60,bc:1},
+  {id:"casa",n:"Imóveis",min:100000,max:1500000,st:10000,v:300000,pmin:60,pmax:240,p:200,ta:21.19,fr:1,seg:0.03,j:0.85,fm:360,bc:2},
+  {id:"pesados",n:"Caminhões e máquinas",min:100000,max:1000000,st:10000,v:350000,pmin:36,pmax:120,p:100,ta:12.4,fr:2,seg:0.04,j:1.7,fm:60},
+  {id:"serv",n:"Serviços",min:5000,max:60000,st:1000,v:15000,pmin:12,pmax:48,p:36,ta:20,fr:2,seg:0.05,j:3.5,fm:48},
+  {id:"nautico",n:"Náutico",min:50000,max:800000,st:10000,v:150000,pmin:36,pmax:120,p:100,ta:16,fr:2,seg:0.04,j:2.0,fm:60}
 ];
 /* Taxas de referência por administradora (taxa de administração total %, fundo de reserva %).
    r = taxa média de administração informada ao Banco Central (imóveis ago/2026, demais jun/2026); fr ausente usa o padrão da categoria. Atualize aqui quando tiver a tabela oficial. */
@@ -528,7 +531,7 @@ const ADM=[
   {n:"Consórcio Servopa",s:{casa:{t:21.83,r:"21,83% (média BC, ago/2026)"},carro:{t:13.69,r:"13,69% (média BC, jun/2026)"},pesados:{t:13.13,r:"13,13% (média BC, jun/2026)"}}}
 ];
 const FAQ=[
-  ["Consórcio tem juros?","Não. Você paga a taxa de administração (remuneração da administradora), o fundo de reserva e, se houver, o seguro. Por isso o custo total costuma ser bem menor que o de um financiamento."],
+  ["Consórcio tem juros?","Não. Você paga a taxa de administração (remuneração da administradora), o fundo de reserva e, se houver, o seguro. Para quem pode esperar a contemplação, o custo costuma ser menor que o de um financiamento."],
   ["Quando eu recebo a carta de crédito?","Quando for contemplado, por sorteio ou lance, em qualquer mês do grupo. Pode ser no primeiro mês ou no último. Quem tem pressa costuma dar lance para aumentar as chances."],
   ["O que é taxa de administração?","É o valor cobrado pela administradora para organizar o grupo. Ela é um percentual sobre a carta (por exemplo, 15%) diluído em todas as parcelas."],
   ["O que é fundo de reserva?","Um pequeno percentual que protege o grupo contra atrasos de outros participantes. O que sobrar no fim costuma ser devolvido aos participantes."],
@@ -574,7 +577,7 @@ function calc(){
   const C=+$("cred").value,n=+$("prazo").value,L=+$("lance").value/100;
   const ta=num($("ta"))/100,fr=num($("fr"))/100,seg=num($("seg"))/100,i=num($("jur"))/100;
   const base=C*(1+ta+fr)/n, s=C*seg, parc=base+s, tot=parc*n;
-  const fin=i>0?C*i/(1-Math.pow(1+i,-n)):C/n, totFin=fin*n, eco=totFin-tot;
+  const nf=Math.min(n,cat.fm), fin=i>0?C*i/(1-Math.pow(1+i,-nf)):C/nf, totFin=fin*nf, eco=totFin-tot;
   const vl=C*L, parcL=(C*(1+ta+fr)-vl)/n+s;
   $("credO").textContent=brl0(C);$("prazoO").textContent=n+" meses";
   $("lanceO").textContent=L?Math.round(L*100)+"% · "+brl0(vl):"sem lance";
@@ -584,13 +587,14 @@ function calc(){
   const p=$("parc");p.textContent=brl(parc);p.classList.add("pulse");setTimeout(()=>p.classList.remove("pulse"),250);
   $("parcLance").textContent=L?`Com lance de ${brl0(vl)}, a parcela cai para cerca de ${brl(parcL)} após a contemplação.`:(A&&A.meia?`Ou meia parcela de ${brl(parc/2)} até ser contemplado`:"Sem juros · taxas já incluídas");
   $("cCred").textContent=brl0(C);$("cPrazo").textContent=n+" meses";
-  $("sTot").textContent=brl0(tot);$("sFin").textContent=brl0(totFin);$("sEco").textContent=eco>0?brl0(eco):"—";
+  $("sTot").textContent=brl0(tot);$("sFin").textContent=brl0(totFin);$("sFinN").textContent=nf;$("sEco").textContent=eco>0?brl0(eco):"—";
   const mx=Math.max(tot,totFin);
-  $("cmpT").textContent=eco>0?`Você paga ${brl0(eco)} a menos que financiando`:"Compare consórcio e financiamento";
+  $("cmpT").textContent=eco>0?`Diferença estimada: ${brl0(eco)} a menos no consórcio`:"Consórcio ou financiamento?";
   $("bars").innerHTML=`
-   <div class="bar"><div class="lbl">Consórcio <span>${brl0(tot)}</span></div><div class="trk"><i class="c1" style="width:${C/mx*100}%"></i><i class="c2" style="width:${(tot-C)/mx*100}%"></i></div></div>
-   <div class="bar"><div class="lbl">Financiamento (${(i*100).toLocaleString("pt-BR")}% a.m.) <span>${brl0(totFin)}</span></div><div class="trk"><i class="c1" style="width:${C/mx*100}%"></i><i class="c3" style="width:${Math.max(0,totFin-C)/mx*100}%"></i></div></div>
-   <p class="small mute" style="margin:0">Financiamento calculado pela tabela Price, sem entrada, com taxa média estimada que você pode ajustar acima.</p>`;
+   <div class="bar"><div class="lbl">Consórcio em ${n} meses <span>${brl0(tot)}</span></div><div class="trk"><i class="c1" style="width:${C/mx*100}%"></i><i class="c2" style="width:${(tot-C)/mx*100}%"></i></div></div>
+   <div class="bar"><div class="lbl">Financiamento em ${nf} meses <span>${brl0(totFin)}</span></div><div class="trk"><i class="c1" style="width:${C/mx*100}%"></i><i class="c3" style="width:${Math.max(0,totFin-C)/mx*100}%"></i></div></div>
+   <p class="small mute" style="margin:0">Financiamento sem entrada, parcelas fixas, a ${(i*100).toLocaleString("pt-BR",{maximumFractionDigits:2})}% ao mês${Math.abs(i*100-cat.j)<.001?(cat.bc===1?" (média de veículos no Banco Central, out/2026)":cat.bc===2?" (média de imóveis no Banco Central, 10,69% ao ano, out/2026)":" (estimativa nossa)"):" (taxa que você ajustou)"}. A sua taxa depende do banco.</p>
+   <div class="falta"><b>O que essa conta não mostra</b><ul><li><b>Tempo:</b> no financiamento você leva o bem na hora. No consórcio, só depois da contemplação, por sorteio ou lance, sem data garantida.</li><li><b>Reajuste:</b> a parcela do consórcio sobe com o tempo, junto com a carta. Por isso o total pago pode ser maior que o mostrado aqui.</li></ul></div>`;
   last={C,n,parc,tot,totFin,eco,vl,L};
   try{$("detSum").innerHTML=[["Consórcio",cat.n+(A?" · "+A.n:"")],["Carta",brl0(C)],["Prazo",n+" meses"],["Parcela estimada",brl(parc)]].map(([k,v])=>`<div style="color:var(--mute)">${k}<b style="color:var(--ink)">${v}</b></div>`).join("")}catch(e){}
   try{localStorage.setItem("consorcio-sim",JSON.stringify({id:cat.id,C,n,L:L*100}))}catch(e){}
@@ -787,7 +791,7 @@ const url0=u=>{u=String(u||"").trim();if(!u)return"";if(!/^https?:\/\//i.test(u)
 if(BC.itens&&BC.itens.length){
   $("autorizadas").hidden=false;$("navBc").hidden=false;let lim=24;
   $("bcUf").innerHTML+=[...new Set(BC.itens.map(a=>a.uf).filter(Boolean))].sort().map(u=>`<option>${esc(u)}</option>`).join("");
-  $("bcMeta").textContent=`As ${BC.itens.length} principais administradoras com que trabalhamos. Dados cadastrais oficiais: ${BC.fonte}, atualizado em ${BC.atualizado}. Toque em uma para receber proposta dela.`;if(BC.itens.length<=20)$("bcUf").hidden=true;
+  $("bcMeta").textContent=`As ${BC.itens.length} administradoras que você pode escolher aqui, com atendimento de parceiros. Dados cadastrais oficiais: ${BC.fonte}, atualizado em ${BC.atualizado}. Toque em uma para receber proposta dela.`;if(BC.itens.length<=20)$("bcUf").hidden=true;
   const draw=()=>{const q=nrm($("bcBusca").value),uf=$("bcUf").value;const L=BC.itens.filter(a=>(!uf||a.uf===uf)&&(!q||nrm((a.marca||"")+" "+a.nome).includes(q)));
     $("bcGrid").innerHTML=L.slice(0,lim).map(a=>{const w=url0(a.site),t=a.tel?(a.ddd==="800"?`0800 ${esc(a.tel)}`:(a.ddd?`(${esc(a.ddd)}) `:"")+esc(a.tel)):"";return`<article class="adm"><span class="seal">Autorizada pelo Banco Central</span><h3>${esc(a.marca||a.nome)}</h3><span class="small mute">${a.ro?"<b style=\"display:block;color:var(--ink);margin-bottom:2px\">"+esc(a.ro)+"</b>":""}Sede: ${esc(a.cidade)}${a.uf?" – "+esc(a.uf):""}</span><details><summary>Ver dados</summary>${esc(a.nome)}<br>CNPJ ${esc(fCnpj(a.cnpj))}${t?"<br>Telefone "+t:""}${w?`<br><a href="${esc(w)}" rel="noopener nofollow">Site oficial</a>`:""}</details><button type="button" class="rbtn" data-bc="${esc(a.marca||a.nome)}">Quero proposta desta</button></article>`}).join("")||'<p class="mute">Nenhuma administradora encontrada com esse nome.</p>';
     $("bcMais").hidden=L.length<=lim};
