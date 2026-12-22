@@ -132,17 +132,18 @@ try{const q=new URLSearchParams(location.search);if(q.get("utm_source")==="meta"
 @media(max-width:700px){.wa{padding:0;width:56px;height:56px;justify-content:center;border-radius:50%}.wa svg{width:28px;height:28px}.wa .wal{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.res p.small,footer .wrap{padding-right:64px}}
 .fun h1 em{font-style:normal;background:#ffd23f;color:#0b0b0b;padding:0 .18em;border-radius:8px}
 .fun p.flead{color:#e3e9ff;margin:0 0 22px;max-width:560px}
-.quem{display:flex;align-items:center;gap:14px;margin:0 0 18px;max-width:640px}
-.quem .av{flex:none;width:52px;height:52px;border-radius:50%;background:#ffd23f;color:#0b0b0b;display:flex;align-items:center;justify-content:center;font-family:Montserrat,Figtree,sans-serif;font-weight:800;font-size:24px;border:2.5px solid rgba(255,255,255,.65)}
-.quem p{margin:0;color:#eef2ff;font-size:15.5px;line-height:1.5}
-.quem p b{color:#fff}
+.time{max-width:640px;margin:0 0 20px;color:#eef2ff;font-size:16px;line-height:1.5}
+.time h2{color:#fff;font-size:24px;margin:0 0 8px}.time p{margin:0 0 12px}.time b{color:#fff}
+.time ul{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}.time li{position:relative;padding-left:32px}
+.time li::before{content:"✓";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:#ffd23f;color:#0b0b0b;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+.time .cadeado{display:flex;gap:12px;margin:0;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.28)}.time .cadeado>span:first-child{flex:none;width:24px}
 .exs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 8px}
 .exs div{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.3);border-radius:16px;padding:14px 16px}
 .exs span{display:block;font-size:13.5px;font-weight:600;color:#dfe6ff}
 .exs b{display:block;font-family:Figtree,Inter,sans-serif;font-size:clamp(20px,3vw,27px);margin-top:2px;white-space:nowrap}
 .exs b small{font-size:14px;font-weight:600;color:#dfe6ff}
 .exnote{font-size:13px;color:#dfe6ff;margin:0;max-width:640px}
-@media(max-width:600px){.exs{grid-template-columns:minmax(0,1fr)}.quem{align-items:flex-start}}
+@media(max-width:600px){.exs{grid-template-columns:minmax(0,1fr)}}
 .prog{display:flex;gap:6px;margin-bottom:18px}.prog i{flex:1;height:6px;border-radius:9px;background:rgba(255,255,255,.25);transition:background .3s}.prog i.on{background:#ffd23f}
 .fstep{display:none}.fstep.on{display:block;animation:up .35s ease}
 @keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -231,16 +232,22 @@ try{const q=new URLSearchParams(location.search);if(q.get("utm_source")==="meta"
   </div>
   <div class="fnav"><button type="button" id="fBack" hidden>Voltar</button><button type="button" class="go" id="fGo" disabled>Continuar</button></div>
   <div style="margin-top:34px;padding-top:24px;border-top:1px solid rgba(255,255,255,.2)">
-  <div class="quem">
-    <div class="av" aria-hidden="true">C</div>
-    <p><b>Consórcio Sem Enrolação</b> — consultores especializados em consórcio. Atendemos todo o estado de Rondônia e ajudamos você a escolher o consórcio certo, com transparência e sem enrolação.</p>
+  <div class="time">
+    <h2>Quem atende você</h2>
+    <p>Somos um <b>time de especialistas em consórcio</b>, pronto para atender você. Somos de Rolim de Moura e atendemos toda Rondônia pelo WhatsApp, junto com parceiros das administradoras.</p>
+    <ul>
+      <li><b>Comparamos</b> as opções com você, sem custo</li>
+      <li><b>Explicamos</b> taxa, lance e reajuste, sem enrolação</li>
+      <li><b>Encaminhamos</b> para o parceiro da administradora que você escolher</li>
+    </ul>
+    <p class="cadeado"><span aria-hidden="true">🔒</span><span><b>Contrato e pagamento são direto com a administradora.</b> Antes de assinar, confira o CNPJ dela no Banco Central.</span></p>
   </div>
   <div class="exs" aria-label="Exemplos de parcelas">
     <div><span>Moto a partir de</span><b><span id="exMoto" style="display:inline;font:inherit;color:inherit">R$ 210</span><small>/mês</small></b></div>
     <div><span>Carro a partir de</span><b><span id="exCarro" style="display:inline;font:inherit;color:inherit">R$ 460</span><small>/mês</small></b></div>
     <div><span>Imóvel a partir de</span><b><span id="exCasa" style="display:inline;font:inherit;color:inherit">R$ 650</span><small>/mês</small></b></div>
   </div>
-  <p class="exnote">Menor parcela do nosso simulador: menor carta no prazo mais longo, com a taxa média de mercado informada ao Banco Central. O valor exato da sua parcela depende da carta, do prazo e da administradora escolhidos.</p>
+  <p class="exnote">Menor parcela do nosso simulador: menor carta no prazo de referência (moto em 60 meses, carro em 80, imóvel em 200), com a taxa média de mercado informada ao Banco Central. O valor exato da sua parcela depende da carta, do prazo e da administradora escolhidos.</p>
   </div>
  </div>
 </section>
