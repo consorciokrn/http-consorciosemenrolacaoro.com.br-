@@ -180,6 +180,7 @@ try{const q=new URLSearchParams(location.search);if(q.get("utm_source")==="meta"
 .ad .prog{margin-bottom:14px}.ad .fstep h3{font-size:22px;margin-bottom:12px}
 @media(max-width:600px){.ad .tiles button svg{aspect-ratio:240/104}.ad .tiles button>span{padding:8px 12px 10px;font-size:16px}}
 @media(max-width:700px){.ad .fnav{padding-right:66px}}
+#fAdm button small{font-size:12px;opacity:.85}.admfonte{font-size:12px;line-height:1.45;color:#dfe6ff;margin:10px 0 0}
 .adpic{display:none}.ad-moto .adpic{display:block;border-radius:16px;overflow:hidden;margin:0 0 14px;max-width:420px}.adpic svg{width:100%;height:auto;aspect-ratio:240/74;display:block}
 </style>
 <section class="fun" id="funil">
@@ -211,6 +212,7 @@ try{const q=new URLSearchParams(location.search);if(q.get("utm_source")==="meta"
   <div class="fstep" data-s="2">
     <h3>3. Tem preferência de administradora?</h3>
     <div class="opts" id="fAdm"></div>
+    <p class="admfonte">Taxa total do plano, não é por mês. Média informada ao Banco Central (imóveis, ago/2026; demais, jun/2026; caminhões HS, tabela nov/2026). A do seu grupo pode ser diferente e vem na proposta.</p>
   </div>
   <div class="fstep" data-s="3">
     <h3>4. Para onde mandamos sua proposta?</h3>
@@ -333,7 +335,7 @@ td .mute{display:block;font-size:13px}
     <h2 id="admT">Compare as administradoras</h2>
     <p class="mute" style="max-width:720px">Mesmo valor de carta e mesmo prazo, com a taxa de referência de cada administradora. A linha destacada é a de menor custo total. A parcela já inclui o seguro estimado da categoria, além da taxa de administração e do fundo de reserva.</p>
     <table class="stack" id="admTab"><thead><tr><th>Administradora</th><th class="n">Taxa adm.</th><th class="n">Parcela</th><th class="n">Total pago</th></tr></thead><tbody></tbody></table>
-    <p class="small mute" style="margin-top:14px">"Média BC" é a taxa média de administração que cada administradora informou ao Banco Central no segmento (data-base maio/2026); Honda e HS usam regulamento e tabela pública de nov/2026. A taxa exata depende do grupo: confirme na proposta do parceiro antes de fechar. Simulador independente, sem vínculo com as administradoras citadas.</p>
+    <p class="small mute" style="margin-top:14px">Taxa de administração: média das cotas de cada administradora no segmento, com base nos arquivos do Banco Central (imóveis, agosto/2026; demais, junho/2026). Em caminhões, a HS usa a tabela pública dela, de nov/2026. Fundo de reserva e seguro são estimativas. A taxa exata depende do grupo: confirme na proposta do parceiro antes de fechar. Simulador independente, sem vínculo com as administradoras citadas.</p>
   </div>
 </section>
 
@@ -359,7 +361,7 @@ td .mute{display:block;font-size:13px}
     <div style="display:flex;justify-content:center;margin-top:16px"><button type="button" class="rbtn" id="bcMais" hidden>Ver mais</button></div>
   </div>
 </section>
-<!--ADM-DATA-START--><script type="application/json" id="adm-data">{"atualizado": "09/12/2026", "fonte": "Banco Central do Brasil – Relação de Instituições em Funcionamento", "itens": [{"marca": "HS Consórcios", "nome": "HS ADMINISTRADORA DE CONSÓRCIOS S.A.", "cnpj": "73516106", "cidade": "Dois Irmãos", "uf": "RS", "ddd": "51", "tel": "35648400", "site": "www.hsconsorcios.com.br"}, {"marca": "Consórcio Gazin", "nome": "ADMINISTRADORA DE CONSORCIO NACIONAL GAZIN LTDA", "cnpj": "06044551", "cidade": "Douradina", "uf": "PR", "ddd": "44", "tel": "36638001", "site": "www.consorciogazin.com.br"}, {"marca": "Consórcio Nacional Honda", "nome": "ADMINISTRADORA DE CONSORCIO NACIONAL HONDA LTDA", "cnpj": "45441789", "cidade": "São Caetano do Sul", "uf": "SP", "ddd": "11", "tel": "42277580", "site": "www.consorcionacionalhonda.com.br"}, {"marca": "Sicredi", "nome": "ADMINISTRADORA DE CONSORCIOS SICREDI LTDA", "cnpj": "07808907", "cidade": "Porto Alegre", "uf": "RS", "ddd": "51", "tel": "33588353", "site": "www.sicredi.com.br"}, {"marca": "Sicoob", "nome": "SICOOB ADMINISTRADORA DE CONSÓRCIOS LTDA.", "cnpj": "16551061", "cidade": "Brasília", "uf": "DF", "ddd": "800", "tel": "6420000", "site": "www.sicoob.com.br"}, {"marca": "BB Consórcios", "nome": "BB ADMINISTRADORA DE CONSORCIOS S.A.", "cnpj": "06043050", "cidade": "Brasília", "uf": "DF", "ddd": "61", "tel": "40035288", "site": "https://www.bb.com.br/site/pra-voce/consorcios"}, {"marca": "Santander Consórcios", "nome": "SANTANDER BRASIL ADMINISTRADORA DE CONSÓRCIO LTDA.", "cnpj": "55942312", "cidade": "São Paulo", "uf": "SP", "ddd": "11", "tel": "40043535", "site": "https://www.santander.com.br"}, {"marca": "Porto Consórcio", "nome": "PORTO SEGURO ADMINISTRADORA DE CONSÓRCIOS LTDA", "cnpj": "48041735", "cidade": "São Paulo", "uf": "SP", "ddd": "11", "tel": "23935199", "site": "https://porto.vc/chat-porto-bank"}, {"marca": "Embracon", "nome": "EMBRACON ADMINISTRADORA DE CONSÓRCIO S/A", "cnpj": "58113812", "cidade": "Santana de Parnaíba", "uf": "SP", "ddd": "11", "tel": "40039999", "site": "https://www.embracon.com.br/clientes?bacen=true"}, {"marca": "Bradesco Consórcios", "nome": "BRADESCO ADMINISTRADORA DE CONSÓRCIOS LTDA.", "cnpj": "52568821", "cidade": "Osasco", "uf": "SP", "ddd": "11", "tel": "36842685", "site": ""}, {"marca": "Itaú Consórcios", "nome": "ITAÚ ADMINISTRADORA DE CONSÓRCIOS LTDA.", "cnpj": "00000776", "cidade": "São Paulo", "uf": "SP", "ddd": "11", "tel": "50199968", "site": "www.itau.com.br"}, {"marca": "Ademicon", "nome": "ADEMICON ADMINISTRADORA DE CONSÓRCIOS S.A.", "cnpj": "84911098", "cidade": "Curitiba", "uf": "PR", "ddd": "41", "tel": "30232000", "site": "www.ademicon.com.br"}, {"marca": "Rodobens", "nome": "RODOBENS ADMINISTRADORA DE CONSÓRCIOS LTDA.", "cnpj": "51855716", "cidade": "São José do Rio Preto", "uf": "SP", "ddd": "17", "tel": "21363666", "site": "rodobens.com.br"}, {"marca": "Consórcio Yamaha", "nome": "YAMAHA ADMINISTRADORA DE CONSÓRCIO LTDA.", "cnpj": "47458153", "cidade": "São Paulo", "uf": "SP", "ddd": "800", "tel": "7749000", "site": "www.yamahaservicosfinanceiros.com.br"}, {"marca": "Consórcio Randon", "nome": "RACON ADMINISTRADORA DE CONSÓRCIOS LTDA.", "cnpj": "91108027", "cidade": "Caxias do Sul", "uf": "RS", "ddd": "800", "tel": "6442724", "site": "www.randonconsorcios.com.br"}, {"marca": "Consórcio Suzuki", "nome": "SUZUKI MOTOS ADMINISTRADORA DE CONSÓRCIO LTDA.", "cnpj": "57723801", "cidade": "Jundiaí", "uf": "SP", "ddd": "11", "tel": "33783400", "site": "www.consorcionacionalsuzuki.com.br", "ro": "Escritório em Porto Velho – RO"}]}</script><!--ADM-DATA-END-->
+<!--ADM-DATA-START--><script type="application/json" id="adm-data">{"atualizado": "22/12/2026", "fonte": "Banco Central do Brasil e páginas oficiais das administradoras", "itens": [{"marca": "Consórcio Nacional Honda", "nome": "ADMINISTRADORA DE CONSORCIO NACIONAL HONDA LTDA", "cnpj": "45441789", "cidade": "São Caetano do Sul", "uf": "SP", "ddd": "11", "tel": "42277580", "site": "www.consorcionacionalhonda.com.br"}, {"marca": "Consórcio Yamaha", "nome": "YAMAHA ADMINISTRADORA DE CONSÓRCIO LTDA.", "cnpj": "47458153", "cidade": "São Paulo", "uf": "SP", "ddd": "800", "tel": "7749000", "site": "www.yamahaservicosfinanceiros.com.br"}, {"marca": "Consórcio Gazin", "nome": "ADMINISTRADORA DE CONSORCIO NACIONAL GAZIN LTDA", "cnpj": "06044551", "cidade": "Douradina", "uf": "PR", "ddd": "44", "tel": "36638001", "site": "www.consorciogazin.com.br"}, {"marca": "HS Consórcios", "nome": "HS ADMINISTRADORA DE CONSÓRCIOS S.A.", "cnpj": "73516106", "cidade": "Dois Irmãos", "uf": "RS", "ddd": "51", "tel": "35648400", "site": "www.hsconsorcios.com.br"}, {"marca": "Rodobens", "nome": "RODOBENS ADMINISTRADORA DE CONSÓRCIOS LTDA.", "cnpj": "51855716", "cidade": "São José do Rio Preto", "uf": "SP", "ddd": "17", "tel": "21363666", "site": "rodobens.com.br"}, {"marca": "BB Consórcios", "nome": "BB ADMINISTRADORA DE CONSORCIOS S.A.", "cnpj": "06043050", "cidade": "Brasília", "uf": "DF", "ddd": "61", "tel": "40035288", "site": "https://www.bb.com.br/site/pra-voce/consorcios"}, {"marca": "Consórcio Canopus", "nome": "CANOPUS ADMINISTRADORA DE CONSÓRCIOS S.A.", "cnpj": "68318773", "cidade": "Cuiabá", "uf": "MT", "ddd": "65", "tel": "21236000", "site": "www.consorciocanopus.com.br"}, {"marca": "Consórcio Tradição", "nome": "TRADIÇÃO ADMINISTRADORA DE CONSÓRCIO LTDA.", "cnpj": "59956185", "cidade": "Barueri", "uf": "SP", "ddd": "11", "tel": "29284800", "site": "www.consorciotradicao.com.br"}, {"marca": "Itaú Consórcios", "nome": "ITAÚ ADMINISTRADORA DE CONSÓRCIOS LTDA.", "cnpj": "00000776", "cidade": "São Paulo", "uf": "SP", "ddd": "11", "tel": "50199968", "site": "www.itau.com.br"}, {"marca": "Âncora Consórcios", "nome": "ÂNCORA ADMINISTRADORA DE CONSÓRCIOS S.A.", "cnpj": "60375243", "cidade": "Franca", "uf": "SP", "ddd": "16", "tel": "21033535", "site": "www.ancoraconsorcios.com.br"}, {"marca": "Consórcio Servopa", "nome": "SERVOPA ADMINISTRADORA DE CONSÓRCIOS LTDA.", "cnpj": "76515071", "cidade": "Curitiba", "uf": "PR", "ddd": "41", "tel": "33302024", "site": "www.consorcioservopa.com.br"}]}</script><!--ADM-DATA-END-->
 <style>
 .cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px);align-items:center}
 .bars{display:grid;gap:18px}
@@ -492,23 +494,19 @@ const CATS=[
   {id:"nautico",n:"Náutico",min:50000,max:800000,st:10000,v:150000,pmin:36,pmax:120,p:100,ta:16,fr:2,seg:0.04,j:2.0}
 ];
 /* Taxas de referência por administradora (taxa de administração total %, fundo de reserva %).
-   r = faixa pública encontrada; fr ausente usa o padrão da categoria. Atualize aqui quando tiver a tabela oficial. */
+   r = taxa média de administração informada ao Banco Central (imóveis ago/2026, demais jun/2026); fr ausente usa o padrão da categoria. Atualize aqui quando tiver a tabela oficial. */
 const ADM=[
-  {n:"HS Consórcios",x:"Opção de meia parcela até a contemplação. Imóvel: média BC 21,94%; tabela de nov/2026 22% a 23% + 1% FR.",meia:1,s:{casa:{t:22,fr:1,r:"22% (média BC 21,94%)"},carro:{t:15,fr:1,r:"15% + 1% FR (tabela nov/2026)"},pesados:{t:15,fr:1,r:"15% + 1% FR (tabela nov/2026)"}}},
-  {n:"Consórcio Gazin",x:"7 opções: automóveis, motos, imóveis, energia solar, serviços, eletro e náutica. Troca Fácil: seu veículo usado vira lance. Atendimento em todo o estado de Rondônia.",s:{casa:{t:22,r:"até 22% na tabela Gazin (média BC 22,04%)"},carro:{t:16,r:"até 16% na tabela Gazin (média BC 14,69%)"},moto:{t:21,r:"até 21% na tabela Gazin (média BC 20,17%)"},serv:{t:25,r:"até 25% na tabela Gazin (média BC 21,65%)"}}},
-  {n:"Consórcio Nacional Honda",x:"Só produtos Honda. Taxa do regulamento oficial; motos de alta cilindrada: 15%.",s:{moto:{t:23.5,f:n=>n>72?25:23.5,r:"23,5% até 72 meses · 25% em 80 meses (regulamento)"}}},
-  {n:"Sicredi",x:"Cooperativa: é preciso ser associado. Promoções locais podem reduzir a taxa.",s:{casa:{t:11.7,r:"11,7% (média BC, grupos novos)"},carro:{t:9.42,r:"9,42% (média BC)"},moto:{t:10.69,r:"10,69% (média geral BC)"},serv:{t:10.69,r:"10,69% (média geral BC)"},pesados:{t:10.69,r:"10,69% (média geral BC)"}}},
-  {n:"Sicoob",x:"Cooperativa: é preciso ser associado.",s:{carro:{t:8.23,r:"8,23% (média BC)"}}},
-  {n:"BB Consórcios",s:{casa:{t:20.75,r:"20,75% (média BC)"},carro:{t:15.11,r:"15,11% (média BC)"}}},
-  {n:"Santander Consórcios",s:{casa:{t:19.65,r:"19,65% (média BC)"},carro:{t:13.74,r:"13,74% (média BC)"}}},
-  {n:"Porto Consórcio",s:{casa:{t:20.05,fr:0.5,r:"20,05% (média BC) + 0,5% FR"},carro:{t:16.81,fr:2,r:"16,81% (média BC) + 2% FR"}}},
-  {n:"Embracon",s:{casa:{t:20.78,r:"20,78% (média BC)"},carro:{t:15.02,r:"15,02% (média BC)"}}},
-  {n:"Bradesco Consórcios",s:{casa:{t:20.37,r:"20,37% (média BC)"},carro:{t:16.22,r:"16,22% (média BC)"}}},
-  {n:"Itaú Consórcios",x:"Divulga a partir de 10% para clientes com relacionamento.",s:{casa:{t:20.55,r:"20,55% (média BC)"},carro:{t:17.96,r:"17,96% (média BC)"}}},
-  {n:"Ademicon",s:{casa:{t:24.02,r:"24,02% (média BC)"}}},
-  {n:"Rodobens",x:"Divulga a partir de 9,5% (imóvel) e 6,5% (veículos), conforme prazo; sem fundo de reserva.",s:{casa:{t:25.22,fr:0,r:"25,22% (média BC)"},carro:{t:15,fr:0,r:"6,5% a 15% conforme prazo"}}},
-  {n:"Consórcio Yamaha",x:"Só produtos Yamaha.",s:{moto:{t:18.93,r:"18,93% (média BC)"}}},
-  {n:"Consórcio Randon",s:{pesados:{t:14.34,r:"14,34% (média BC)"}}}
+  {n:"Consórcio Nacional Honda",x:"Só produtos Honda.",s:{moto:{t:23.03,r:"23,03% (média BC, jun/2026)"}}},
+  {n:"Consórcio Yamaha",x:"Só produtos Yamaha.",s:{moto:{t:19.49,r:"19,49% (média BC, jun/2026)"}}},
+  {n:"Consórcio Gazin",x:"Troca Fácil: seu veículo usado vira lance. Atendimento em todo o estado de Rondônia.",s:{casa:{t:22.55,r:"22,55% (média BC, ago/2026)"},carro:{t:14.69,r:"14,69% (média BC, jun/2026)"},serv:{t:21.96,r:"21,96% (média BC, jun/2026)"}}},
+  {n:"HS Consórcios",x:"Opção de meia parcela até a contemplação.",meia:1,s:{casa:{t:21.92,fr:1,r:"21,92% (média BC, ago/2026)"},carro:{t:14.62,fr:1,r:"14,62% (média BC, jun/2026)"},pesados:{t:15,fr:1,r:"15% + 1% FR (tabela HS, nov/2026)"}}},
+  {n:"Rodobens",x:"Sem fundo de reserva.",s:{casa:{t:25.23,fr:0,r:"25,23% (média BC, ago/2026)"},carro:{t:17.46,fr:0,r:"17,46% (média BC, jun/2026)"},pesados:{t:14.88,r:"14,88% (média BC, jun/2026)"},serv:{t:25.29,r:"25,29% (média BC, jun/2026)"}}},
+  {n:"BB Consórcios",x:"Consórcio do Banco do Brasil.",s:{casa:{t:20.71,r:"20,71% (média BC, ago/2026)"},carro:{t:15.17,r:"15,17% (média BC, jun/2026)"},pesados:{t:16.86,r:"16,86% (média BC, jun/2026)"}}},
+  {n:"Consórcio Canopus",s:{casa:{t:24.18,r:"24,18% (média BC, ago/2026)"},carro:{t:18.54,r:"18,54% (média BC, jun/2026)"},pesados:{t:12.15,r:"12,15% (média BC, jun/2026)"},serv:{t:25.81,r:"25,81% (média BC, jun/2026)"}}},
+  {n:"Consórcio Tradição",s:{casa:{t:20.84,r:"20,84% (média BC, ago/2026)"},carro:{t:20.52,r:"20,52% (média BC, jun/2026)"},pesados:{t:17.25,r:"17,25% (média BC, jun/2026)"},serv:{t:16.65,r:"16,65% (média BC, jun/2026)"}}},
+  {n:"Itaú Consórcios",s:{casa:{t:20.45,r:"20,45% (média BC, ago/2026)"},carro:{t:17.91,r:"17,91% (média BC, jun/2026)"},pesados:{t:13.77,r:"13,77% (média BC, jun/2026)"}}},
+  {n:"Âncora Consórcios",s:{casa:{t:21.29,r:"21,29% (média BC, ago/2026)"},carro:{t:18.24,r:"18,24% (média BC, jun/2026)"},pesados:{t:12.81,r:"12,81% (média BC, jun/2026)"},serv:{t:25.6,r:"25,6% (média BC, jun/2026)"}}},
+  {n:"Consórcio Servopa",s:{casa:{t:21.83,r:"21,83% (média BC, ago/2026)"},carro:{t:13.69,r:"13,69% (média BC, jun/2026)"},pesados:{t:13.13,r:"13,13% (média BC, jun/2026)"}}}
 ];
 const FAQ=[
   ["Consórcio tem juros?","Não. Você paga a taxa de administração (remuneração da administradora), o fundo de reserva e, se houver, o seguro. Por isso o custo total costuma ser bem menor que o de um financiamento."],
@@ -540,7 +538,7 @@ function pick(id,keep){
   applyAdm();
 }
 const curAdm=()=>{const v=$("adm").value;return v===""?null:ADM[+v]};
-const rate=(a,n)=>{const d=a.s[cat.id];return{t:d.f?d.f(n):d.t,fr:d.fr??cat.fr}};
+const rate=(a,n,c=cat)=>{const d=a.s[c.id];return{t:d.f?d.f(n):d.t,fr:d.fr??c.fr}};
 function applyAdm(){
   const a=curAdm(),n=+$("prazo").value;
   if(a){const r=rate(a,n);$("ta").value=r.t;$("fr").value=r.fr;$("admNote").textContent=`Taxa de referência: ${a.s[cat.id].r}. ${a.x||""}`}
@@ -654,7 +652,7 @@ nautico:`<defs>${G("ns","#bfe6ff","#eef9ff",1)}${G("nw","#2c93dd","#0f4f97",1)}$
 <path d="M150 124q20-6 40 0t40 0" stroke="#fff" stroke-width="2.5" fill="none" opacity=".45"/>`};
 
 const F={s:0,cat:null,parc:0,adm:null};
-const fCred=()=>{const c=F.cat,a=F.adm,n=c.p;const r=a?rate(a,n):{t:c.ta,fr:c.fr};return Math.floor(F.parc*n/(1+(r.t+r.fr)/100+c.seg/100*n)/1000)*1000};
+const fCred=()=>{const c=F.cat,a=F.adm,n=c.p;const r=a?rate(a,n,c):{t:c.ta,fr:c.fr};return Math.floor(F.parc*n/(1+(r.t+r.fr)/100+c.seg/100*n)/1000)*1000};
 $("fTipo").innerHTML=CATS.map(c=>`<button type="button" data-id="${c.id}" aria-pressed="false"><svg viewBox="0 0 240 140" aria-hidden="true">${SCN[c.id].replace(/id="(\w+)"/g,`id="${c.id}-$1"`).replace(/url\(#(\w+)\)/g,`url(#${c.id}-$1)`)}</svg><span>${c.n}<small>parcelas a partir de ${brl0(Math.ceil((c.min*(1+(c.ta+c.fr)/100)/c.pmax+c.min*c.seg/100)/10)*10)}</small></span></button>`).join("");
 try{[["moto","exMoto"],["carro","exCarro"],["casa","exCasa"]].forEach(([id,el])=>{const c=CATS.find(x=>x.id===id);$(el).textContent=brl0(Math.ceil((c.min*(1+(c.ta+c.fr)/100)/c.pmax+c.min*c.seg/100)/10)*10)})}catch(e){}
 $("wa").href=`https://wa.me/${WHATS}?text=${encodeURIComponent("Olá! Vim pelo Consórcio Sem Enrolação e quero tirar uma dúvida sobre consórcio.")}`;
@@ -666,7 +664,7 @@ function fShow(){
   $("fGo").disabled=F.s===0&&!F.cat;
   if(F.s===1)fParcUI();
   if(F.s===2){const list=ADM.filter(a=>a.s[F.cat.id]);
-    $("fAdm").innerHTML=`<button type="button" data-k="" aria-pressed="${!F.adm}">Quero a melhor indicação<small>O consultor escolhe a de menor custo</small></button>`+list.map(a=>`<button type="button" data-k="${ADM.indexOf(a)}" aria-pressed="${F.adm===a}">${a.n}<small>Taxa ${a.s[F.cat.id].r}</small></button>`).join("")}
+    $("fAdm").innerHTML=`<button type="button" data-k="" aria-pressed="${!F.adm}">Quero a melhor indicação<small>O consultor escolhe a de menor custo</small></button>`+list.map(a=>`<button type="button" data-k="${ADM.indexOf(a)}" aria-pressed="${F.adm===a}">${a.n}<small>Taxa de administração: ${a.s[F.cat.id].t.toLocaleString("pt-BR")}%</small></button>`).join("")}
   if(F.s===3){$("fSum").innerHTML=[["Quero",F.cat.n],["Parcela até",brl0(F.parc)],["Carta estimada",brl0(fCred())],["Administradora",F.adm?F.adm.n:(F.bc||"Melhor indicação")]].map(([k,v])=>`<div>${k}<b>${v}</b></div>`).join("")}
 }
 function fParcUI(){
