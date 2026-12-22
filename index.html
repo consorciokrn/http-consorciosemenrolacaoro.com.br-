@@ -150,6 +150,7 @@ try{const q=new URLSearchParams(location.search);if(q.get("utm_source")==="meta"
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .tiles button,.opts button{min-height:56px;border-radius:16px;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;cursor:pointer;font-weight:700;text-align:left;padding:14px 16px;display:flex;align-items:center;gap:12px}
 .tiles button{flex-direction:column;align-items:stretch;padding:0;overflow:hidden;gap:0;border-width:2px}.tiles button svg{width:100%;height:auto;aspect-ratio:240/140;display:block;transition:transform .35s}.tiles button:hover svg{transform:scale(1.05)}.tiles button>span{padding:12px 14px 14px;font-size:17px}
+.tiles button:disabled{opacity:.35;cursor:not-allowed}
 .tiles button:hover,.opts button:hover{border-color:#ffd23f}
 .tiles button[aria-pressed=true],.opts button[aria-pressed=true]{background:#ffd23f;color:#0b0b0b;border-color:#ffd23f}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -169,6 +170,7 @@ try{const q=new URLSearchParams(location.search);if(q.get("utm_source")==="meta"
 .fun :focus-visible{outline-color:#ffd23f}
 .lg{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:13.5px;line-height:1.45;color:#eef2ff;cursor:pointer}.lg input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:#ffd23f}.lg a{color:#ffd23f}
 #fErr{background:#ffd23f;color:#0b0b0b;font-weight:700;font-size:14px;padding:10px 14px;border-radius:12px}#fErr:empty{display:none}
+.fok,.ok{scroll-margin:90px 0}
 .fok{display:none;background:#ffd23f;color:#0b0b0b;border-radius:16px;padding:18px;margin-top:14px}
 .fok a{color:#0b0b0b;font-weight:700;font-size:18px}
 @media(max-width:600px){.fun .festaTxt,.fun .metas{display:none}.fun .festa{margin-bottom:10px}.fun .flead{font-size:15.5px;margin-bottom:12px}.fun .trust{margin-bottom:16px;gap:6px}.fun .trust li{font-size:13px;padding:5px 10px 5px 28px}.tiles,.opts{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles button>span{font-size:15px;padding:10px 12px 12px}}
@@ -200,6 +202,7 @@ try{const q=new URLSearchParams(location.search);if(q.get("utm_source")==="meta"
   <div class="prog" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
   <div class="fstep on" data-s="0">
     <h3>1. O que você quer conquistar?</h3>
+    <p class="small" id="fPre" style="color:#dfe6ff;margin:0 0 12px" hidden></p>
     <div class="tiles" id="fTipo"></div>
   </div>
   <div class="fstep" data-s="1">
@@ -233,9 +236,9 @@ try{const q=new URLSearchParams(location.search);if(q.get("utm_source")==="meta"
     <p><b>Consórcio Sem Enrolação</b> — consultores especializados em consórcio. Atendemos todo o estado de Rondônia e ajudamos você a escolher o consórcio certo, com transparência e sem enrolação.</p>
   </div>
   <div class="exs" aria-label="Exemplos de parcelas">
-    <div><span>Moto a partir de</span><b><span id="exMoto" style="display:inline;font:inherit;color:inherit">R$ 160</span><small>/mês</small></b></div>
-    <div><span>Carro a partir de</span><b><span id="exCarro" style="display:inline;font:inherit;color:inherit">R$ 370</span><small>/mês</small></b></div>
-    <div><span>Imóvel a partir de</span><b><span id="exCasa" style="display:inline;font:inherit;color:inherit">R$ 540</span><small>/mês</small></b></div>
+    <div><span>Moto a partir de</span><b><span id="exMoto" style="display:inline;font:inherit;color:inherit">R$ 210</span><small>/mês</small></b></div>
+    <div><span>Carro a partir de</span><b><span id="exCarro" style="display:inline;font:inherit;color:inherit">R$ 460</span><small>/mês</small></b></div>
+    <div><span>Imóvel a partir de</span><b><span id="exCasa" style="display:inline;font:inherit;color:inherit">R$ 650</span><small>/mês</small></b></div>
   </div>
   <p class="exnote">Menor parcela do nosso simulador: menor carta no prazo mais longo, com a taxa média de mercado informada ao Banco Central. O valor exato da sua parcela depende da carta, do prazo e da administradora escolhidos.</p>
   </div>
@@ -482,7 +485,16 @@ const WHATS = "5569992515517";
 /* Cópia de cada simulação para contato.consorciosemenrolacao@gmail.com (Web3Forms; a chave é pública por natureza). */
 const LEAD_KEY = "f1ee4276-6ed0-404b-ace7-5e7a128fd567";
 let lastLead="",lastLeadT=0;
-const saveLead=(origem,d)=>{const k=origem+JSON.stringify(d);if(k===lastLead&&Date.now()-lastLeadT<120000)return;lastLead=k;lastLeadT=Date.now();px("Lead",{content_name:origem==="Funil"?"funil":"detalhada",content_category:d.Tipo||""});try{fetch("https://api.web3forms.com/submit",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(Object.assign({access_key:LEAD_KEY,subject:"Nova simulação: "+(d.Tipo||"")+" – "+(d.Nome||""),from_name:"Site Consórcio Sem Enrolação",botcheck:false,Origem:origem,"Veio de":(()=>{try{const q=new URLSearchParams(location.search);const u=[q.get("utm_source"),q.get("utm_campaign")].filter(Boolean).join(" / ");if(u)return u;const r=document.referrer?new URL(document.referrer).hostname:"";return r&&r!==location.hostname?r:"acesso direto"}catch(e){return ""}})(),Data:new Date().toLocaleString("pt-BR",{timeZone:"America/Porto_Velho"})},d))}).catch(()=>{})}catch(e){}};
+const DDD="11 12 13 14 15 16 17 18 19 21 22 24 27 28 31 32 33 34 35 37 38 41 42 43 44 45 46 47 48 49 51 53 54 55 61 62 63 64 65 66 67 68 69 71 73 74 75 77 79 81 82 83 84 85 86 87 88 89 91 92 93 94 95 96 97 98 99".split(" ");
+/* Celular com DDD (11 dígitos, começa com 9) ou fixo com WhatsApp (10 dígitos). Aceita +55 e zero na frente. */
+const telOk=t=>{let d=t.replace(/\D/g,"");if(d.length>=12&&d.startsWith("55"))d=d.slice(2);d=d.replace(/^0/,"");return DDD.includes(d.slice(0,2))&&!/^(\d)\1{6,}$/.test(d.slice(2))&&(d.length===11?d[2]==="9":d.length===10&&/[2-5]/.test(d[2]))};
+const erroTel="Confira o WhatsApp: precisa do DDD e do número completo, como (69) 9 9999-9999.";
+/* Devolve true só quando o servidor confirma o recebimento. O Lead conta na confirmação ou, se falhar, no toque que abre o WhatsApp. */
+let leadPend=null;
+const contaLead=()=>{if(leadPend){px("Lead",leadPend);leadPend=null}};
+const saveLead=async(origem,d)=>{const k=origem+JSON.stringify(d);if(k===lastLead&&Date.now()-lastLeadT<120000)return true;leadPend={content_name:origem==="Funil"?"funil":"detalhada",content_category:d.Tipo||""};
+  try{const r=await fetch("https://api.web3forms.com/submit",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(Object.assign({access_key:LEAD_KEY,subject:"Nova simulação: "+(d.Tipo||"")+" – "+(d.Nome||""),from_name:"Site Consórcio Sem Enrolação",botcheck:false,Origem:origem,"Veio de":(()=>{try{const q=new URLSearchParams(location.search);const u=[q.get("utm_source"),q.get("utm_campaign")].filter(Boolean).join(" / ");if(u)return u;const r=document.referrer?new URL(document.referrer).hostname:"";return r&&r!==location.hostname?r:"acesso direto"}catch(e){return ""}})(),Data:new Date().toLocaleString("pt-BR",{timeZone:"America/Porto_Velho"})},d))});if(!r.ok)return false;lastLead=k;lastLeadT=Date.now();contaLead();return true}catch(e){return false}};
+const statusEnvio=(el,q)=>{el.textContent="Enviando sua simulação…";return q.then(ok=>{el.textContent=ok?"✅ Recebemos sua simulação. Quer adiantar? Abra o WhatsApp: a mensagem já vai pronta.":"⚠️ Não conseguimos registrar aqui. Toque no link e envie pelo WhatsApp: a mensagem já vai pronta.";el.parentNode.scrollIntoView({behavior:"instant",block:"nearest"})})};
 const px=(ev,d)=>{try{window.fbq&&fbq("track",ev,d||{})}catch(e){}};
 
 const CATS=[
@@ -500,7 +512,7 @@ const ADM=[
   {n:"Consórcio Yamaha",x:"Só produtos Yamaha.",s:{moto:{t:19.49,r:"19,49% (média BC, jun/2026)"}}},
   {n:"Consórcio Gazin",x:"Troca Fácil: seu veículo usado vira lance. Atendimento em todo o estado de Rondônia.",s:{casa:{t:22.55,r:"22,55% (média BC, ago/2026)"},carro:{t:14.69,r:"14,69% (média BC, jun/2026)"},serv:{t:21.96,r:"21,96% (média BC, jun/2026)"}}},
   {n:"HS Consórcios",x:"Opção de meia parcela até a contemplação.",meia:1,s:{casa:{t:21.92,fr:1,r:"21,92% (média BC, ago/2026)"},carro:{t:14.62,fr:1,r:"14,62% (média BC, jun/2026)"},pesados:{t:15,fr:1,r:"15% + 1% FR (tabela HS, nov/2026)"}}},
-  {n:"Rodobens",x:"Sem fundo de reserva.",s:{casa:{t:25.23,fr:0,r:"25,23% (média BC, ago/2026)"},carro:{t:17.46,fr:0,r:"17,46% (média BC, jun/2026)"},pesados:{t:14.88,r:"14,88% (média BC, jun/2026)"},serv:{t:25.29,r:"25,29% (média BC, jun/2026)"}}},
+  {n:"Rodobens",s:{casa:{t:25.23,fr:0,r:"25,23% (média BC, ago/2026)"},carro:{t:17.46,fr:0,r:"17,46% (média BC, jun/2026)"},pesados:{t:14.88,r:"14,88% (média BC, jun/2026)"},serv:{t:25.29,r:"25,29% (média BC, jun/2026)"}}},
   {n:"BB Consórcios",x:"Consórcio do Banco do Brasil.",s:{casa:{t:20.71,r:"20,71% (média BC, ago/2026)"},carro:{t:15.17,r:"15,17% (média BC, jun/2026)"},pesados:{t:16.86,r:"16,86% (média BC, jun/2026)"}}},
   {n:"Consórcio Canopus",s:{casa:{t:24.18,r:"24,18% (média BC, ago/2026)"},carro:{t:18.54,r:"18,54% (média BC, jun/2026)"},pesados:{t:12.15,r:"12,15% (média BC, jun/2026)"},serv:{t:25.81,r:"25,81% (média BC, jun/2026)"}}},
   {n:"Consórcio Tradição",s:{casa:{t:20.84,r:"20,84% (média BC, ago/2026)"},carro:{t:20.52,r:"20,52% (média BC, jun/2026)"},pesados:{t:17.25,r:"17,25% (média BC, jun/2026)"},serv:{t:16.65,r:"16,65% (média BC, jun/2026)"}}},
@@ -541,7 +553,7 @@ const curAdm=()=>{const v=$("adm").value;return v===""?null:ADM[+v]};
 const rate=(a,n,c=cat)=>{const d=a.s[c.id];return{t:d.f?d.f(n):d.t,fr:d.fr??c.fr}};
 function applyAdm(){
   const a=curAdm(),n=+$("prazo").value;
-  if(a){const r=rate(a,n);$("ta").value=r.t;$("fr").value=r.fr;$("admNote").textContent=`Taxa de referência: ${a.s[cat.id].r}. ${a.x||""}`}
+  if(a){const r=rate(a,n);$("ta").value=r.t;$("fr").value=r.fr;$("admNote").textContent=`Taxa de referência: ${a.s[cat.id].r}. ${r.fr===0?"Sem fundo de reserva.":a.x||""}`}
   else{$("ta").value=cat.ta;$("fr").value=cat.fr;$("admNote").textContent="Escolha uma administradora para usar a taxa dela, ou veja todas comparadas abaixo."}
   calc();
 }
@@ -584,15 +596,17 @@ $("adm").addEventListener("change",applyAdm);
 $("form").addEventListener("submit",e=>{
   e.preventDefault();
   const nome=$("nome").value.trim(),tel=$("tel").value.trim();
-  if(!nome||tel.replace(/\D/g,"").length<10){$("err").textContent="Preencha seu nome e um WhatsApp com DDD.";return}
-  if(!$("lgpd2").checked){$("err").textContent="Para enviar, marque a autorização de uso dos dados.";return}
+  const falta=(m,c)=>{$("ok").style.display="none";$("err").textContent=m;$(c).focus()};
+  if(!nome)return falta("Preencha seu nome.","nome");
+  if(!telOk(tel))return falta(erroTel,"tel");
+  if(!$("lgpd2").checked)return falta("Para enviar, marque a autorização de uso dos dados.","lgpd2");
   $("err").textContent="";
   const msg=`#${cat.n.split(" ")[0].toUpperCase().normalize("NFD").replace(/[̀-ͯ]/g,"")} | Olá! Sou ${nome} (${tel}). Fiz uma simulação de consórcio de ${cat.n.toLowerCase()}${curAdm()?` (${curAdm().n})`:""}:\n• Carta: ${brl0(last.C)}\n• Prazo: ${last.n} meses\n• Parcela estimada: ${brl(last.parc)}${last.L?`\n• Lance pretendido: ${brl0(last.vl)}`:""}\n• Quando quero usar: ${$("quando").value}\nGostaria de receber uma proposta.`;
   const url=`https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`;
-  saveLead("Simulação detalhada",{Nome:nome,WhatsApp:tel,Tipo:cat.n,Carta:brl0(last.C),Prazo:last.n+" meses",Parcela:brl(last.parc),Administradora:curAdm()?curAdm().n:"não escolheu"});
+  const envio=saveLead("Simulação detalhada",{Nome:nome,WhatsApp:tel,Tipo:cat.n,Carta:brl0(last.C),Prazo:last.n+" meses",Parcela:brl(last.parc),Administradora:curAdm()?curAdm().n:"não escolheu"});
   const ok=$("ok");ok.style.display="block";
-  ok.innerHTML=`<b>Quase lá!</b> <a href="${url}" target="_blank" rel="noopener" data-px="detalhada">Toque aqui para abrir o WhatsApp</a> e enviar sua simulação.<textarea readonly aria-label="Mensagem da simulação"></textarea><button type="button" class="rbtn" id="cp" style="margin-top:8px">Copiar mensagem</button>`;
-  ok.querySelector("textarea").value=msg;
+  ok.innerHTML=`<p style="margin:0 0 6px;font-weight:600" role="status"></p><a href="${url}" target="_blank" rel="noopener" data-px="detalhada">Toque aqui para abrir o WhatsApp</a> e enviar sua simulação.<textarea readonly aria-label="Mensagem da simulação"></textarea><button type="button" class="rbtn" id="cp" style="margin-top:8px">Copiar mensagem</button>`;
+  statusEnvio(ok.querySelector("p"),envio);ok.querySelector("textarea").value=msg;
   $("cp").onclick=()=>navigator.clipboard.writeText(msg).then(()=>$("cp").textContent="Copiado!").catch(()=>{ok.querySelector("textarea").select()});
 });
 
@@ -651,10 +665,11 @@ nautico:`<defs>${G("ns","#bfe6ff","#eef9ff",1)}${G("nw","#2c93dd","#0f4f97",1)}$
 <path d="M150 76l16-8" stroke="#9aa1ab" stroke-width="2"/><path d="M60 112q70 10 150-2" stroke="#fff" stroke-width="2.5" opacity=".5" fill="none"/>
 <path d="M150 124q20-6 40 0t40 0" stroke="#fff" stroke-width="2.5" fill="none" opacity=".45"/>`};
 
-const F={s:0,cat:null,parc:0,adm:null};
+const F={s:0,cat:null,parc:0,adm:null,pre:null};
 const fCred=()=>{const c=F.cat,a=F.adm,n=c.p;const r=a?rate(a,n,c):{t:c.ta,fr:c.fr};return Math.floor(F.parc*n/(1+(r.t+r.fr)/100+c.seg/100*n)/1000)*1000};
-$("fTipo").innerHTML=CATS.map(c=>`<button type="button" data-id="${c.id}" aria-pressed="false"><svg viewBox="0 0 240 140" aria-hidden="true">${SCN[c.id].replace(/id="(\w+)"/g,`id="${c.id}-$1"`).replace(/url\(#(\w+)\)/g,`url(#${c.id}-$1)`)}</svg><span>${c.n}<small>parcelas a partir de ${brl0(Math.ceil((c.min*(1+(c.ta+c.fr)/100)/c.pmax+c.min*c.seg/100)/10)*10)}</small></span></button>`).join("");
-try{[["moto","exMoto"],["carro","exCarro"],["casa","exCasa"]].forEach(([id,el])=>{const c=CATS.find(x=>x.id===id);$(el).textContent=brl0(Math.ceil((c.min*(1+(c.ta+c.fr)/100)/c.pmax+c.min*c.seg/100)/10)*10)})}catch(e){}
+const parcMin=c=>Math.ceil(c.min*((1+(c.ta+c.fr)/100)/c.p+c.seg/100)/10)*10;
+$("fTipo").innerHTML=CATS.map(c=>`<button type="button" data-id="${c.id}" aria-pressed="false"><svg viewBox="0 0 240 140" aria-hidden="true">${SCN[c.id].replace(/id="(\w+)"/g,`id="${c.id}-$1"`).replace(/url\(#(\w+)\)/g,`url(#${c.id}-$1)`)}</svg><span>${c.n}<small>parcelas a partir de ${brl0(parcMin(c))}</small></span></button>`).join("");
+try{[["moto","exMoto"],["carro","exCarro"],["casa","exCasa"]].forEach(([id,el])=>{const c=CATS.find(x=>x.id===id);$(el).textContent=brl0(parcMin(c))})}catch(e){}
 $("wa").href=`https://wa.me/${WHATS}?text=${encodeURIComponent("Olá! Vim pelo Consórcio Sem Enrolação e quero tirar uma dúvida sobre consórcio.")}`;
 function fShow(){
   document.querySelectorAll(".fstep").forEach(e=>e.classList.toggle("on",+e.dataset.s===F.s));
@@ -662,33 +677,39 @@ function fShow(){
   $("fBack").hidden=F.s===0;
   $("fGo").textContent=F.s===3?"Enviar pelo WhatsApp":"Continuar";
   $("fGo").disabled=F.s===0&&!F.cat;
+  $("fTipo").querySelectorAll("button").forEach(b=>b.disabled=!!F.pre&&!F.pre.s[b.dataset.id]);
+  $("fPre").hidden=!F.pre;if(F.pre){$("fPre").innerHTML=`Você escolheu <b>${F.pre.n}</b>. Estão acesas as opções que ela atende. <button type="button" id="fPreX" style="background:none;border:0;color:#ffd23f;font:inherit;font-weight:700;text-decoration:underline;padding:6px 0;cursor:pointer">Ver todas</button>`;$("fPreX").onclick=()=>{F.pre=null;F.adm=null;fShow()}}
   if(F.s===1)fParcUI();
   if(F.s===2){const list=ADM.filter(a=>a.s[F.cat.id]);
     $("fAdm").innerHTML=`<button type="button" data-k="" aria-pressed="${!F.adm}">Quero a melhor indicação<small>O consultor escolhe a de menor custo</small></button>`+list.map(a=>`<button type="button" data-k="${ADM.indexOf(a)}" aria-pressed="${F.adm===a}">${a.n}<small>Taxa de administração: ${a.s[F.cat.id].t.toLocaleString("pt-BR")}%</small></button>`).join("")}
-  if(F.s===3){$("fSum").innerHTML=[["Quero",F.cat.n],["Parcela até",brl0(F.parc)],["Carta estimada",brl0(fCred())],["Administradora",F.adm?F.adm.n:(F.bc||"Melhor indicação")]].map(([k,v])=>`<div>${k}<b>${v}</b></div>`).join("")}
+  if(F.s===3){$("fSum").innerHTML=[["Quero",F.cat.n],["Parcela até",brl0(F.parc)],["Carta estimada",brl0(fCred())],["Administradora",F.adm?F.adm.n:"Melhor indicação"]].map(([k,v])=>`<div>${k}<b>${v}</b></div>`).join("")}
 }
+/* Ao trocar de passo, mostra o começo dele (antes a tela podia abrir abaixo dos campos). */
+function fTopo(){const e=document.querySelector(".fstep.on h3"),y=e.getBoundingClientRect().top;if(y<76||y>innerHeight*.55)scrollTo({top:Math.max(0,y+scrollY-100),behavior:"instant"})}
 function fParcUI(){
-  const c=F.cat,k=(1+(c.ta+c.fr)/100)/c.p+c.seg/100,lo=Math.ceil(c.min*k/10)*10,hi=Math.floor(c.max*k/50)*50,r=$("fRange");
+  const c=F.cat,k=(1+(c.ta+c.fr)/100)/c.p+c.seg/100,lo=parcMin(c),hi=Math.floor(c.max*k/50)*50,r=$("fRange");
   r.min=lo;r.max=hi;r.step=c.max>500000?50:10;if(!F.parc||F.parc<lo||F.parc>hi)F.parc=Math.max(lo,Math.round((lo+(c.v*k-lo)*.4)/10)*10);r.value=F.parc;fParc();
 }
 function fParc(){F.parc=+$("fRange").value;$("fParc").textContent=brl0(F.parc);$("fCarta").textContent=brl0(fCred());$("fInfo").textContent=`Estimativa em ${F.cat.p} meses com taxa média de mercado. O consultor ajusta prazo e lance para você.`}
 $("fRange").addEventListener("input",fParc);
-$("fTipo").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;F.cat=CATS.find(c=>c.id===b.dataset.id);F.parc=0;F.adm=null;
-  $("fTipo").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));F.s=1;fShow()});
-$("fAdm").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;F.adm=b.dataset.k===""?null:ADM[+b.dataset.k];F.bc=null;F.s=3;fShow()});
-$("fBack").addEventListener("click",()=>{F.s=Math.max(0,F.s-1);fShow()});
+$("fTipo").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;F.cat=CATS.find(c=>c.id===b.dataset.id);F.parc=0;F.adm=F.pre&&F.pre.s[F.cat.id]?F.pre:null;
+  $("fTipo").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));F.s=1;fShow();fTopo()});
+$("fAdm").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;F.adm=b.dataset.k===""?null:ADM[+b.dataset.k];F.pre=null;F.s=3;fShow();fTopo()});
+$("fBack").addEventListener("click",()=>{F.s=Math.max(0,F.s-1);fShow();fTopo()});
 $("fGo").addEventListener("click",()=>{
-  if(F.s<3){F.s++;fShow();return}
+  if(F.s<3){F.s++;fShow();fTopo();return}
   const nome=$("fNome").value.trim(),tel=$("fTel").value.trim();
-  if(!nome||tel.replace(/\D/g,"").length<10){$("fErr").textContent="Preencha seu nome e um WhatsApp com DDD.";return}
-  if(!$("fLgpd").checked){$("fErr").textContent="Para enviar, marque a autorização de uso dos dados.";return}
+  const falta=(m,c)=>{$("fOk").style.display="none";$("fErr").textContent=m;$(c).focus()};
+  if(!nome)return falta("Preencha seu nome.","fNome");
+  if(!telOk(tel))return falta(erroTel,"fTel");
+  if(!$("fLgpd").checked)return falta("Para enviar, marque a autorização de uso dos dados.","fLgpd");
   $("fErr").textContent="";
   const tag="#"+F.cat.n.split(" ")[0].toUpperCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
-  const msg=`${tag} | Olá! Vim pelo Consórcio Sem Enrolação.\n• Nome: ${nome}\n• WhatsApp: ${tel}\n• Quero: consórcio de ${F.cat.n.toLowerCase()}\n• Parcela até: ${brl0(F.parc)}\n• Carta estimada: ${brl0(fCred())}\n• Administradora: ${F.adm?F.adm.n:(F.bc||"quero a melhor indicação")}\n• Quando: ${$("fQuando").value}`;
+  const msg=`${tag} | Olá! Vim pelo Consórcio Sem Enrolação.\n• Nome: ${nome}\n• WhatsApp: ${tel}\n• Quero: consórcio de ${F.cat.n.toLowerCase()}\n• Parcela até: ${brl0(F.parc)}\n• Carta estimada: ${brl0(fCred())}\n• Administradora: ${F.adm?F.adm.n:"quero a melhor indicação"}\n• Quando: ${$("fQuando").value}`;
   const url=`https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`;
-  saveLead("Funil",{Nome:nome,WhatsApp:tel,Tipo:F.cat.n,"Parcela até":brl0(F.parc),"Carta estimada":brl0(fCred()),Administradora:F.adm?F.adm.n:(F.bc||"melhor indicação"),Quando:$("fQuando").value});
+  const envio=saveLead("Funil",{Nome:nome,WhatsApp:tel,Tipo:F.cat.n,"Parcela até":brl0(F.parc),"Carta estimada":brl0(fCred()),Administradora:F.adm?F.adm.n:"melhor indicação",Quando:$("fQuando").value});
   const ok=$("fOk");ok.style.display="block";
-  ok.innerHTML=`<a href="${url}" target="_blank" rel="noopener" data-px="funil">Abrir o WhatsApp e enviar</a><p style="margin:8px 0 0">Sua mensagem já vai pronta. É só tocar em enviar.</p>`;
+  ok.innerHTML=`<a href="${url}" target="_blank" rel="noopener" data-px="funil">Abrir o WhatsApp e enviar</a><p style="margin:8px 0 0" role="status"></p>`;statusEnvio(ok.querySelector("p"),envio);
   try{pick(F.cat.id);$("cred").value=fCred();$("adm").value=F.adm?ADM.indexOf(F.adm):"";applyAdm()}catch(e){}
 });
 fShow();
@@ -706,7 +727,9 @@ fShow();
     const b=$("fTipo").querySelector('button[data-id="moto"]');
     F.cat=CATS.find(c=>c.id==="moto");F.parc=420;F.s=1;b.setAttribute("aria-pressed","true");
     $("adPic").innerHTML=b.querySelector("svg").outerHTML.replace(/moto-(\w+)/g,"admoto-$1").replace('viewBox="0 0 240 140"','viewBox="0 46 240 74"');
-    document.querySelector("#funil h1").innerHTML="Sua moto <em>sem enrolação</em>";
+    const h1=document.querySelector("#funil h1"),foto=$("adPic").innerHTML;
+    const tema=()=>{const m=F.cat.id==="moto";h1.innerHTML=m?"Sua moto <em>sem enrolação</em>":"Seu consórcio <em>sem enrolação</em>";$("adPic").innerHTML=m?foto:""};
+    tema();$("fTipo").addEventListener("click",e=>{if(e.target.closest("button"))tema()});
     fShow();
   }
 })();
@@ -715,13 +738,14 @@ fShow();
   const now=new Date(),d=x=>new Date(x+"T23:59:59-04:00");
   let m=null;
   if(now<=d("2026-12-25"))m={selo:"🎄 Especial de Natal",txt:"Feliz Natal! Presenteie seu futuro: simule sua conquista de 2027."};
+  else if(now<=d("2026-12-31"))m={selo:"🎆 Metas 2027",txt:"2027 está chegando: comece a planejar sua próxima conquista."};
   else if(now<=d("2027-01-15"))m={selo:"🎆 Metas 2027",txt:"2027 chegou: a hora de tirar a meta do papel."};
   if(!m)return;
   $("festaSelo").textContent=m.selo;$("festaTxt").textContent=m.txt;$("festa").hidden=false;$("metas").hidden=false;
   const ceu=$("ceu"),n=innerWidth<700?12:22;let h="";
   for(let i=0;i<n;i++){const z=8+Math.random()*10;h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;font-size:${z.toFixed(0)}px;animation-duration:${(9+Math.random()*10).toFixed(1)}s;animation-delay:-${(Math.random()*18).toFixed(1)}s;top:${matchMedia("(prefers-reduced-motion: reduce)").matches?(Math.random()*90).toFixed(0)+"%":"-24px"}">★</i>`}
   ceu.innerHTML=h;
-  $("metas").addEventListener("click",e=>{const b=e.target.closest("button[data-meta]");if(!b)return;const t=$("fTipo").querySelector(`button[data-id="${b.dataset.meta}"]`);if(t){t.click();px("ViewContent",{content_name:"meta2027",content_category:b.dataset.meta});$("funil").scrollIntoView({behavior:"smooth",block:"start"})}});
+  $("metas").addEventListener("click",e=>{const b=e.target.closest("button[data-meta]");if(!b)return;const t=$("fTipo").querySelector(`button[data-id="${b.dataset.meta}"]`);if(t){F.pre=null;t.disabled=false;t.click();px("ViewContent",{content_name:"meta2027",content_category:b.dataset.meta});$("funil").scrollIntoView({behavior:"smooth",block:"start"})}});
 })();
 /* ===== App instalável ===== */
 (()=>{
@@ -744,7 +768,7 @@ fShow();
   $("instGo").addEventListener("click",go);$("instX").addEventListener("click",later);
   nav.addEventListener("click",e=>{e.preventDefault();go()});
 })();
-document.addEventListener("click",e=>{const a=e.target.closest("a[data-px],#wa");if(!a)return;if(a.id==="wa")px("Contact",{content_name:"botao_whatsapp"});else px("Contact",{content_name:"whatsapp_"+a.dataset.px,content_category:(F.cat||cat).n})});
+document.addEventListener("click",e=>{const a=e.target.closest("a[data-px],#wa");if(!a)return;if(a.dataset.px)contaLead();if(a.id==="wa")px("Contact",{content_name:"botao_whatsapp"});else px("Contact",{content_name:"whatsapp_"+a.dataset.px,content_category:(F.cat||cat).n})});
 $("fTipo").addEventListener("click",e=>{const b=e.target.closest("button");if(b)px("ViewContent",{content_name:"funil_tipo",content_category:b.dataset.id})});
 
 /* ===== Administradoras autorizadas (lista oficial do Banco Central) ===== */
@@ -761,7 +785,11 @@ if(BC.itens&&BC.itens.length){
     $("bcGrid").innerHTML=L.slice(0,lim).map(a=>{const w=url0(a.site),t=a.tel?(a.ddd==="800"?`0800 ${esc(a.tel)}`:(a.ddd?`(${esc(a.ddd)}) `:"")+esc(a.tel)):"";return`<article class="adm"><span class="seal">Autorizada pelo Banco Central</span><h3>${esc(a.marca||a.nome)}</h3><span class="small mute">${a.ro?"<b style=\"display:block;color:var(--ink);margin-bottom:2px\">"+esc(a.ro)+"</b>":""}Sede: ${esc(a.cidade)}${a.uf?" – "+esc(a.uf):""}</span><details><summary>Ver dados</summary>${esc(a.nome)}<br>CNPJ ${esc(fCnpj(a.cnpj))}${t?"<br>Telefone "+t:""}${w?`<br><a href="${esc(w)}" rel="noopener nofollow">Site oficial</a>`:""}</details><button type="button" class="rbtn" data-bc="${esc(a.marca||a.nome)}">Quero proposta desta</button></article>`}).join("")||'<p class="mute">Nenhuma administradora encontrada com esse nome.</p>';
     $("bcMais").hidden=L.length<=lim};
   $("bcBusca").addEventListener("input",()=>{lim=24;draw()});$("bcUf").addEventListener("change",()=>{lim=24;draw()});$("bcMais").addEventListener("click",()=>{lim+=24;draw()});
-  $("bcGrid").addEventListener("click",e=>{const b=e.target.closest("[data-bc]");if(!b)return;F.bc=b.dataset.bc;F.adm=null;F.s=F.cat?3:0;fShow();$("funil").scrollIntoView({behavior:"smooth"})});
+  $("bcGrid").addEventListener("click",e=>{const b=e.target.closest("[data-bc]");if(!b)return;const a=ADM.find(x=>x.n===b.dataset.bc);if(!a)return;F.pre=a;
+    const so=CATS.filter(c=>a.s[c.id]);if(so.length===1&&(!F.cat||F.cat!==so[0])){F.cat=so[0];F.parc=0}
+    if(F.cat&&!a.s[F.cat.id]){F.cat=null;F.parc=0}
+    $("fTipo").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",!!F.cat&&x.dataset.id===F.cat.id));
+    F.adm=F.cat?a:null;F.s=F.cat?(F.parc?3:1):0;fShow();fTopo()});
   draw();
 }
 
