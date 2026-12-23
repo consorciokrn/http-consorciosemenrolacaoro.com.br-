@@ -160,6 +160,9 @@ try{const q=new URLSearchParams(location.search);if(q.get("utm_source")==="meta"
 .pv b{font-family:Figtree,Inter,system-ui,sans-serif;font-size:clamp(36px,6vw,56px);white-space:nowrap}
 .pv span{color:#e3e9ff}.pv span b{font-size:22px;color:#ffd23f}
 .fun input[type=range]{accent-color:#ffd23f}
+.fval[hidden]{display:none}.fval p{margin:4px 0 8px;font-size:15px;font-weight:600;color:#fff}.fval div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.fval button{min-height:50px;padding:8px 4px;border-radius:12px;border:1.5px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer}.fval button[aria-pressed=true]{background:#ffd23f;color:#0b0b0b;border-color:#ffd23f}
+.fgratis{margin:12px 0 0;font-size:14px;color:#eef2ff}.fgratis[hidden]{display:none}.time .cadeado a{display:inline-block;padding:8px 0 2px;color:#ffd23f;font-weight:700}#autorizadas{scroll-margin-top:16px}
 .fun .fld label{color:#fff}
 .fun .fld input,.fun .fld select{width:100%;font-size:16px;padding:12px;border:1.5px solid rgba(255,255,255,.35);border-radius:12px;background:#fff;color:#0b0b0b;min-height:50px}
 .fnav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
@@ -210,6 +213,7 @@ try{const q=new URLSearchParams(location.search);if(q.get("utm_source")==="meta"
     <div class="adpic" id="adPic" aria-hidden="true"></div>
     <h3>2. Quanto cabe no seu bolso por mês?</h3>
     <div class="pv"><b id="fParc">—</b><span>carta de até <b id="fCarta">—</b></span></div>
+    <div class="fval" id="fVal" hidden><p>Toque na parcela que cabe no seu bolso</p><div></div></div>
     <input type="range" id="fRange" aria-label="Parcela mensal">
     <p class="small" style="color:#dfe6ff;margin:6px 0 0" id="fInfo"></p>
   </div>
@@ -231,6 +235,7 @@ try{const q=new URLSearchParams(location.search);if(q.get("utm_source")==="meta"
     <div class="fok" id="fOk"></div>
   </div>
   <div class="fnav"><button type="button" id="fBack" hidden>Voltar</button><button type="button" class="go" id="fGo" disabled>Continuar</button></div>
+  <p class="fgratis" id="fGratis" hidden>Grátis e sem compromisso. Você não paga nada aqui.</p>
   <div style="margin-top:34px;padding-top:24px;border-top:1px solid rgba(255,255,255,.2)">
   <div class="time">
     <h2>Quem atende você</h2>
@@ -240,7 +245,7 @@ try{const q=new URLSearchParams(location.search);if(q.get("utm_source")==="meta"
       <li><b>Explicamos</b> taxa, lance e reajuste, sem enrolação</li>
       <li><b>Encaminhamos</b> para o parceiro da administradora que você escolher</li>
     </ul>
-    <p class="cadeado"><span aria-hidden="true">🔒</span><span><b>Contrato e pagamento são direto com a administradora.</b> Antes de assinar, confira o CNPJ dela no Banco Central.</span></p>
+    <p class="cadeado"><span aria-hidden="true">🔒</span><span><b>Contrato e pagamento são direto com a administradora.</b> Antes de assinar, confira o CNPJ dela no Banco Central.<br><a href="#autorizadas">Ver as 11 administradoras e os dados de cada uma</a></span></p>
   </div>
   <div class="exs" aria-label="Exemplos de parcelas">
     <div><span>Moto a partir de</span><b><span id="exMoto" style="display:inline;font:inherit;color:inherit">R$ 210</span><small>/mês</small></b></div>
@@ -686,7 +691,7 @@ function fShow(){
   document.querySelectorAll(".fstep").forEach(e=>e.classList.toggle("on",+e.dataset.s===F.s));
   document.querySelectorAll(".prog i").forEach((e,k)=>e.classList.toggle("on",k<=F.s));
   $("fBack").hidden=F.s===0;
-  $("fGo").textContent=F.s===3?"Enviar pelo WhatsApp":"Continuar";
+  $("fGo").textContent=F.s===3?"Receber minha proposta":"Continuar";$("fGratis").hidden=F.s!==3;
   $("fGo").disabled=F.s===0&&!F.cat;
   $("fTipo").querySelectorAll("button").forEach(b=>b.disabled=!!F.pre&&!F.pre.s[b.dataset.id]);
   $("fPre").hidden=!F.pre;if(F.pre){$("fPre").innerHTML=`Você escolheu <b>${F.pre.n}</b>. Estão acesas as opções que ela atende. <button type="button" id="fPreX" style="background:none;border:0;color:#ffd23f;font:inherit;font-weight:700;text-decoration:underline;padding:6px 0;cursor:pointer">Ver todas</button>`;$("fPreX").onclick=()=>{F.pre=null;F.adm=null;fShow()}}
@@ -697,12 +702,16 @@ function fShow(){
 }
 /* Ao trocar de passo, mostra o começo dele (antes a tela podia abrir abaixo dos campos). */
 function fTopo(){const e=document.querySelector(".fstep.on h3"),y=e.getBoundingClientRect().top;if(y<76||y>innerHeight*.55)scrollTo({top:Math.max(0,y+scrollY-100),behavior:"instant"})}
+/* Botões de parcela do passo 2 (o tipo que não está aqui mostra só a barra). */
+const PARCS={moto:[290,420,620],carro:[460,820,1200],casa:[650,1150,1950]};
 function fParcUI(){
   const c=F.cat,k=(1+(c.ta+c.fr)/100)/c.p+c.seg/100,lo=parcMin(c),hi=Math.floor(c.max*k/50)*50,r=$("fRange");
-  r.min=lo;r.max=hi;r.step=c.max>500000?50:10;if(!F.parc||F.parc<lo||F.parc>hi)F.parc=Math.max(lo,Math.round((lo+(c.v*k-lo)*.4)/10)*10);r.value=F.parc;fParc();
+  r.min=lo;r.max=hi;r.step=c.max>500000?50:10;if(!F.parc||F.parc<lo||F.parc>hi)F.parc=Math.max(lo,Math.round((lo+(c.v*k-lo)*.4)/10)*10);r.value=F.parc;
+  const op=PARCS[c.id]||[];$("fVal").hidden=!op.length;$("fVal").querySelector("div").innerHTML=op.map(v=>`<button type="button" data-v="${v}">${brl0(v)}</button>`).join("");fParc();
 }
-function fParc(){F.parc=+$("fRange").value;$("fParc").textContent=brl0(F.parc);$("fCarta").textContent=brl0(fCred());$("fInfo").textContent=`Estimativa em ${F.cat.p} meses com taxa média de mercado. O consultor ajusta prazo e lance para você.`}
+function fParc(){F.parc=+$("fRange").value;$("fParc").textContent=brl0(F.parc);$("fCarta").textContent=brl0(fCred());$("fInfo").textContent=`Estimativa em ${F.cat.p} meses com taxa média de mercado. O consultor ajusta prazo e lance para você.`;$("fVal").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===F.parc))}
 $("fRange").addEventListener("input",fParc);
+$("fVal").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("fRange").value=b.dataset.v;$("fRange").dispatchEvent(new Event("input"))});
 $("fTipo").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;F.cat=CATS.find(c=>c.id===b.dataset.id);F.parc=0;F.adm=F.pre&&F.pre.s[F.cat.id]?F.pre:null;
   $("fTipo").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));F.s=1;fShow();fTopo()});
 $("fAdm").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;F.adm=b.dataset.k===""?null:ADM[+b.dataset.k];F.pre=null;F.s=3;fShow();fTopo()});
