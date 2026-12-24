@@ -619,7 +619,7 @@ $("form").addEventListener("submit",e=>{
   $("err").textContent="";
   const msg=`#${cat.n.split(" ")[0].toUpperCase().normalize("NFD").replace(/[̀-ͯ]/g,"")} | Olá! Sou ${nome} (${tel}). Fiz uma simulação de consórcio de ${cat.n.toLowerCase()}${curAdm()?` (${curAdm().n})`:""}:\n• Carta: ${brl0(last.C)}\n• Prazo: ${last.n} meses\n• Parcela estimada: ${brl(last.parc)}${last.L?`\n• Lance pretendido: ${brl0(last.vl)}`:""}\n• Quando quero usar: ${$("quando").value}\nGostaria de receber uma proposta.`;
   const url=`https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`;
-  const envio=saveLead("Simulação detalhada",{Nome:nome,WhatsApp:tel,Tipo:cat.n,Carta:brl0(last.C),Prazo:last.n+" meses",Parcela:brl(last.parc),Administradora:curAdm()?curAdm().n:"não escolheu"});
+  const envio=saveLead("Simulação detalhada",{Nome:nome,WhatsApp:tel,Tipo:cat.n,Carta:brl0(last.C),Prazo:last.n+" meses",Parcela:brl(last.parc),"Lance pretendido":last.L?`${Math.round(last.L*100)}% (${brl0(last.vl)})`:"não informou",Administradora:curAdm()?curAdm().n:"não escolheu",Quando:$("quando").value});
   const ok=$("ok");ok.style.display="block";
   ok.innerHTML=`<p style="margin:0 0 6px;font-weight:600" role="status"></p><a href="${url}" target="_blank" rel="noopener" data-px="detalhada">Toque aqui para abrir o WhatsApp</a> e enviar sua simulação.<textarea readonly aria-label="Mensagem da simulação"></textarea><button type="button" class="rbtn" id="cp" style="margin-top:8px">Copiar mensagem</button>`;
   statusEnvio(ok.querySelector("p"),envio);ok.querySelector("textarea").value=msg;
