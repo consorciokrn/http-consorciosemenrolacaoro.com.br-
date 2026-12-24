@@ -577,7 +577,7 @@ function table(C,n,seg,best0){
   const rows=ADM.filter(a=>a.s[cat.id]).map(a=>{const r=rate(a,n),p=C*(1+(r.t+r.fr)/100)/n+C*seg;return{a,r,p,tot:p*n}}).sort((x,y)=>x.tot-y.tot);
   const sel=curAdm();
   const uma=rows.length===1;$("admUma").hidden=!uma;$("admIntro").hidden=$("admTab").hidden=uma;
-  if(uma)$("admUma").textContent=`Em ${cat.n.toLowerCase()}, a administradora é ${rows[0].a.n}, com taxa de administração de ${rows[0].r.t.toLocaleString("pt-BR")}% no plano todo. Para comparar várias administradoras, escolha Carros ou Imóveis na simulação acima.`;
+  if(uma)$("admUma").textContent=`Em ${cat.n.toLowerCase()}, a administradora é o ${rows[0].a.n}, com taxa de administração de ${rows[0].r.t.toLocaleString("pt-BR")}% no plano todo. Para comparar várias administradoras, escolha Carros ou Imóveis na simulação acima.`;
   $("admT").textContent=uma?`Consórcio de ${cat.n.toLowerCase()}`:rows.length?`Consórcio de ${cat.n.toLowerCase()}: ${rows.length} administradoras comparadas`:"Compare as administradoras";
   $("admTab").querySelector("tbody").innerHTML=rows.length?rows.map((o,k)=>`<tr class="${k===0&&rows.length>1?"best":""} ${o.a===sel?"sel":""}"><td>${o.a.n}${k===0&&rows.length>1?'<span class="tag">Menor custo</span>':""}${o.a.meia?`<span class="mute">Meia parcela: ${brl(o.p/2)} até contemplar</span>`:""}</td><td class="n" data-l="Taxa adm.">${o.r.t.toLocaleString("pt-BR")}% + ${o.r.fr.toLocaleString("pt-BR")}% FR</td><td class="n" data-l="Parcela">${brl(o.p)}</td><td class="n" data-l="Total pago">${brl0(o.tot)}</td></tr>`).join(""):`<tr><td colspan="4">Ainda não temos taxas de referência para este tipo. O cálculo acima usa a média de mercado.</td></tr>`;
 }
