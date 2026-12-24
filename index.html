@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Consórcio em Rondônia sem juros | Consórcio Sem Enrolação</title>
-<meta name="description" content="Simule seu consórcio de moto, carro ou imóvel em 4 toques e compare as administradoras autorizadas pelo Banco Central. Atendimento online em toda Rondônia: Porto Velho, Ji-Paraná, Ariquemes, Vilhena, Cacoal, Rolim de Moura e região.">
+<meta name="description" content="Simule seu consórcio de moto, carro ou imóvel em 4 passos e compare as administradoras autorizadas pelo Banco Central. Atendimento online em toda Rondônia: Porto Velho, Ji-Paraná, Ariquemes, Vilhena, Cacoal, Rolim de Moura e região.">
 <link rel="canonical" href="https://consorciosemenrolacaoro.com.br/">
 <meta name="google-site-verification" content="YYfWm2IDlXKp_HU0ECAKLoR43jnoUBmsUdoUgSBfvNI" />
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Consórcio Sem Enrolação">
 <meta property="og:title" content="Consórcio em Rondônia sem juros | Consórcio Sem Enrolação">
-<meta property="og:description" content="Simule em 4 toques, compare as administradoras e receba a proposta no WhatsApp. Atendimento online em toda Rondônia.">
+<meta property="og:description" content="Simule em 4 passos, compare as administradoras e receba a proposta no WhatsApp. Atendimento online em toda Rondônia.">
 <meta property="og:url" content="https://consorciosemenrolacaoro.com.br/">
 <meta property="og:image" content="https://consorciosemenrolacaoro.com.br/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -24,7 +24,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Consórcio">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="claude:search" content="Site de simulação e comparação de consórcio: funil em 4 toques, simulador detalhado com parcela, prazo e lance, comparação de taxas entre administradoras, consórcio versus financiamento, lista de administradoras autorizadas pelo Banco Central e envio da simulação pelo WhatsApp. Visual azul e amarelo, com ilustrações de moto, carro, casa, caminhão, serviços e barco. Lembra um comparador de crédito ou marketplace financeiro.">
+<meta name="claude:search" content="Site de simulação e comparação de consórcio: funil em 4 passos, simulador detalhado com parcela, prazo e lance, comparação de taxas entre administradoras, consórcio versus financiamento, lista de administradoras autorizadas pelo Banco Central e envio da simulação pelo WhatsApp. Visual azul e amarelo, com ilustrações de moto, carro, casa, caminhão, serviços e barco. Lembra um comparador de crédito ou marketplace financeiro.">
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -109,7 +109,7 @@ try{const q=new URLSearchParams(location.search);if(q.get("utm_source")==="meta"
 /* ===== Temporada (Natal até 25/12, Ano Novo até 15/01; depois some sozinho) ===== */
 .fun{position:relative;overflow:hidden}.fun .in{position:relative;z-index:1}
 .ceu{position:absolute;inset:0;pointer-events:none;z-index:0}
-.ceu i{position:absolute;top:-24px;color:#ffd23f;font-style:normal;opacity:.75;animation:cai linear infinite}
+.ceu i{position:absolute;top:-24px;color:#ffd23f;font-style:normal;opacity:.35;animation:cai linear infinite}
 @keyframes cai{to{transform:translateY(110vh) rotate(200deg)}}
 @media(prefers-reduced-motion:reduce){.ceu i{animation:none;top:auto}}
 .festa{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:0 0 14px}.festa[hidden]{display:none}
@@ -198,7 +198,7 @@ try{const q=new URLSearchParams(location.search);if(q.get("utm_source")==="meta"
   </div>
   <h1>Seu consórcio <em>sem enrolação</em></h1>
 
-  <p class="flead">Em 4 toques você monta sua simulação, compara as administradoras e recebe a proposta no WhatsApp.</p>
+  <p class="flead">Em 4 passos você monta sua simulação, compara as administradoras e recebe a proposta no WhatsApp.</p>
   <p class="flead adonly">Sem juros. Você paga taxa de administração, e tudo já entra na conta. A simulação é grátis e leva 4 passos.</p>
   <div class="metas" id="metas" hidden><b>Minha meta para 2027:</b><button type="button" data-meta="moto">🏍️ Moto nova</button><button type="button" data-meta="carro">🚗 Carro novo</button><button type="button" data-meta="casa">🏠 Casa própria</button></div>
   <ul class="trust" style="margin-bottom:18px"><li>Sem juros</li><li>Sem entrada</li><li>Atendimento gratuito</li><li>Você escolhe a administradora</li></ul>
@@ -348,7 +348,8 @@ td .mute{display:block;font-size:13px}
 <section class="band" id="comparar" style="border-bottom:1px solid var(--line)">
   <div class="wrap">
     <h2 id="admT">Compare as administradoras</h2>
-    <p class="mute" style="max-width:720px">Mesmo valor de carta e mesmo prazo, com a taxa de referência de cada administradora. A linha destacada é a de menor custo total. A parcela já inclui o seguro estimado da categoria, além da taxa de administração e do fundo de reserva.</p>
+    <p class="mute" id="admIntro" style="max-width:720px">Mesmo valor de carta e mesmo prazo, com a taxa de referência de cada administradora. A linha destacada é a de menor custo total. A parcela já inclui o seguro estimado da categoria, além da taxa de administração e do fundo de reserva.</p>
+    <p id="admUma" hidden></p>
     <table class="stack" id="admTab"><thead><tr><th>Administradora</th><th class="n">Taxa adm.</th><th class="n">Parcela</th><th class="n">Total pago</th></tr></thead><tbody></tbody></table>
     <p class="small mute" style="margin-top:14px">Taxa de administração: média das cotas de cada administradora no segmento, com base nos arquivos do Banco Central (imóveis, agosto/2026; demais, junho/2026). Em caminhões, a HS usa a tabela pública dela, de nov/2026. Fundo de reserva e seguro são estimativas. A taxa exata depende do grupo: confirme na proposta antes de fechar.</p>
   </div>
@@ -463,7 +464,7 @@ td .mute{display:block;font-size:13px}
   <div class="wrap lead">
     <div>
       <h2>Enviar a simulação detalhada</h2>
-      <p class="mute">Use este envio se você ajustou valor, prazo e lance na simulação detalhada. Ela vai junto, e o consultor responde para confirmar os grupos disponíveis, a taxa do grupo e os próximos passos. Se preferir o caminho rápido, <a href="#funil">use o funil de 4 toques</a>.</p>
+      <p class="mute">Use este envio se você ajustou valor, prazo e lance na simulação detalhada. Ela vai junto, e o consultor responde para confirmar os grupos disponíveis, a taxa do grupo e os próximos passos. Se preferir o caminho rápido, <a href="#funil">use o funil de 4 passos</a>.</p>
       <div class="sum" id="detSum" style="background:var(--card);border-color:var(--line);margin-top:16px"></div>
     </div>
     <form class="form" id="form" novalidate>
@@ -481,7 +482,7 @@ td .mute{display:block;font-size:13px}
 
 <footer class="band small mute" style="border-top:1px solid var(--line)">
   <div class="wrap" style="padding-bottom:60px;display:grid;gap:18px">
-    <p style="margin:0">Consórcio Sem Enrolação é uma consultoria independente. Não somos a administradora: comparamos as opções com você e encaminhamos seu contato a um parceiro que atende a administradora escolhida. As condições são confirmadas na proposta, antes do fechamento. Simulações ilustrativas, sem valor de proposta. Taxas, prazos e regras de reajuste dependem da administradora e do grupo, autorizados pelo Banco Central.</p>
+    <p style="margin:0">Consórcio Sem Enrolação é uma consultoria independente. Não somos a administradora: comparamos as opções com você e encaminhamos seu contato a parceiros que atendem a administradora escolhida. As condições são confirmadas na proposta, antes do fechamento. Simulações ilustrativas, sem valor de proposta. Taxas, prazos e regras de reajuste dependem da administradora e do grupo, autorizados pelo Banco Central.</p>
     <p style="margin:0">Atendimento online em toda Rondônia: <a href="/porto-velho/">Porto Velho</a>, <a href="/ji-parana/">Ji-Paraná</a>, <a href="/ariquemes/">Ariquemes</a>, <a href="/vilhena/">Vilhena</a>, <a href="/cacoal/">Cacoal</a>, <a href="/rolim-de-moura/">Rolim de Moura</a>, <a href="/jaru/">Jaru</a>, <a href="/guajara-mirim/">Guajará-Mirim</a> e região · WhatsApp <a href="https://wa.me/5569992515517">(69) 99251-5517</a> · contato.consorciosemenrolacao@gmail.com · Instagram <a href="https://www.instagram.com/consorcio.sem.enrolacao/">@consorcio.sem.enrolacao</a></p>
     <!-- CNPJ: incluir aqui quando a empresa for registrada -->
     <p style="margin:0" id="privacidade"><a href="/privacidade/">Política de Privacidade</a> · Seus dados são usados só para te atender, conforme a LGPD.</p>
@@ -506,7 +507,7 @@ const erroTel="Confira o WhatsApp: precisa do DDD e do número completo, como (6
 let leadPend=null;
 const contaLead=()=>{if(leadPend){px("Lead",leadPend);leadPend=null}};
 const saveLead=async(origem,d)=>{const k=origem+JSON.stringify(d);if(k===lastLead&&Date.now()-lastLeadT<120000)return true;leadPend={content_name:origem==="Funil"?"funil":"detalhada",content_category:d.Tipo||""};
-  try{const r=await fetch("https://api.web3forms.com/submit",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(Object.assign({access_key:LEAD_KEY,subject:"Nova simulação: "+(d.Tipo||"")+" – "+(d.Nome||""),from_name:"Site Consórcio Sem Enrolação",botcheck:false,Origem:origem,"Veio de":(()=>{try{const q=new URLSearchParams(location.search);const u=[q.get("utm_source"),q.get("utm_campaign")].filter(Boolean).join(" / ");if(u)return u;const r=document.referrer?new URL(document.referrer).hostname:"";return r&&r!==location.hostname?r:"acesso direto"}catch(e){return ""}})(),Data:new Date().toLocaleString("pt-BR",{timeZone:"America/Porto_Velho"})},d))});if(!r.ok)return false;lastLead=k;lastLeadT=Date.now();contaLead();return true}catch(e){return false}};
+  try{const r=await fetch("https://api.web3forms.com/submit",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(Object.assign({access_key:LEAD_KEY,subject:"Nova simulação: "+(d.Tipo||"")+" – "+(d.Nome||""),from_name:"Site Consórcio Sem Enrolação",botcheck:false,Origem:origem,"Veio de":(()=>{try{const q=new URLSearchParams(location.search);const u=[q.get("utm_source"),q.get("utm_campaign")].filter(Boolean).join(" / ");if(u)return u;const r=document.referrer?new URL(document.referrer).hostname:"";return r&&r!==location.hostname?r:"acesso direto"}catch(e){return ""}})(),Data:new Date().toLocaleString("pt-BR",{timeZone:"America/Porto_Velho"})},d))});if(!r.ok)return false;lastLead=k;lastLeadT=Date.now();contaLead();document.dispatchEvent(new Event("cse-enviou"));return true}catch(e){return false}};
 const statusEnvio=(el,q)=>{el.textContent="Enviando sua simulação…";return q.then(ok=>{el.textContent=ok?"✅ Recebemos sua simulação. Quer adiantar? Abra o WhatsApp: a mensagem já vai pronta.":"⚠️ Não conseguimos registrar aqui. Toque no link e envie pelo WhatsApp: a mensagem já vai pronta.";el.parentNode.scrollIntoView({behavior:"instant",block:"nearest"})})};
 const px=(ev,d)=>{try{window.fbq&&fbq("track",ev,d||{})}catch(e){}};
 
@@ -541,7 +542,7 @@ const FAQ=[
   ["O que é taxa de administração?","É o valor cobrado pela administradora para organizar o grupo. Ela é um percentual sobre a carta (por exemplo, 15%) diluído em todas as parcelas."],
   ["O que é fundo de reserva?","Um pequeno percentual que protege o grupo contra atrasos de outros participantes. O que sobrar no fim costuma ser devolvido aos participantes."],
   ["A parcela muda com o tempo?","Pode mudar. A carta de crédito é reajustada, normalmente uma vez por ano, por um índice (como IPCA ou INCC) ou pela tabela de preço do bem, para manter o poder de compra. A parcela acompanha esse reajuste."],
-  ["Posso usar consórcio como investimento?","Sim, muita gente usa para planejar uma compra futura ou formar patrimônio sem juros. A carta pode ser usada para comprar um bem e, em alguns casos, ser vendida ou transferida, conforme as regras do contrato."],
+  ["Posso usar consórcio como investimento?","Consórcio não é investimento: ele não rende e não garante ganho. O que muita gente faz é usar para planejar uma compra e formar patrimônio aos poucos. Não tem juros, mas tem taxa de administração, e a contemplação depende de sorteio ou lance, sem data garantida. Em alguns casos a carta pode ser vendida ou transferida, conforme o contrato, mas o valor não é garantido."],
   ["E se eu precisar desistir?","Quem desiste costuma receber de volta o valor pago, com descontos previstos no contrato, quando for sorteado como excluído ou ao fim do grupo. Sempre leia as regras antes de assinar."],
   ["A carta de crédito compra usado?","Sim. Na maioria das administradoras dá para comprar carro ou moto seminovo ou usado, de loja ou de particular, respeitando um limite de idade do veículo que varia de uma para outra. No imóvel, dá para comprar casa ou apartamento usado, terreno, construir, reformar e, em muitos casos, quitar um financiamento que você já tem."],
   ["Preciso comprovar renda?","Na contemplação, a administradora analisa seu crédito para liberar a carta, como garantia ao grupo. Para entrar no grupo, a análise costuma ser simples."]
@@ -569,13 +570,15 @@ const rate=(a,n,c=cat)=>{const d=a.s[c.id];return{t:d.f?d.f(n):d.t,fr:d.fr??c.fr
 function applyAdm(){
   const a=curAdm(),n=+$("prazo").value;
   if(a){const r=rate(a,n);$("ta").value=r.t;$("fr").value=r.fr;$("admNote").textContent=`Taxa de referência: ${a.s[cat.id].r}. ${r.fr===0?"Sem fundo de reserva.":a.x||""}`}
-  else{$("ta").value=cat.ta;$("fr").value=cat.fr;$("admNote").textContent="Escolha uma administradora para usar a taxa dela, ou veja todas comparadas abaixo."}
+  else{$("ta").value=cat.ta;$("fr").value=cat.fr;$("admNote").textContent="Escolha uma administradora para usar a taxa dela, ou veja mais abaixo."}
   calc();
 }
 function table(C,n,seg,best0){
   const rows=ADM.filter(a=>a.s[cat.id]).map(a=>{const r=rate(a,n),p=C*(1+(r.t+r.fr)/100)/n+C*seg;return{a,r,p,tot:p*n}}).sort((x,y)=>x.tot-y.tot);
   const sel=curAdm();
-  $("admT").textContent=rows.length?`Consórcio de ${cat.n.toLowerCase()}: ${rows.length} administradora${rows.length>1?"s":""} comparada${rows.length>1?"s":""}`:"Compare as administradoras";
+  const uma=rows.length===1;$("admUma").hidden=!uma;$("admIntro").hidden=$("admTab").hidden=uma;
+  if(uma)$("admUma").textContent=`Em ${cat.n.toLowerCase()}, a administradora é ${rows[0].a.n}, com taxa de administração de ${rows[0].r.t.toLocaleString("pt-BR")}% no plano todo. Para comparar várias administradoras, escolha Carros ou Imóveis na simulação acima.`;
+  $("admT").textContent=uma?`Consórcio de ${cat.n.toLowerCase()}`:rows.length?`Consórcio de ${cat.n.toLowerCase()}: ${rows.length} administradoras comparadas`:"Compare as administradoras";
   $("admTab").querySelector("tbody").innerHTML=rows.length?rows.map((o,k)=>`<tr class="${k===0&&rows.length>1?"best":""} ${o.a===sel?"sel":""}"><td>${o.a.n}${k===0&&rows.length>1?'<span class="tag">Menor custo</span>':""}${o.a.meia?`<span class="mute">Meia parcela: ${brl(o.p/2)} até contemplar</span>`:""}</td><td class="n" data-l="Taxa adm.">${o.r.t.toLocaleString("pt-BR")}% + ${o.r.fr.toLocaleString("pt-BR")}% FR</td><td class="n" data-l="Parcela">${brl(o.p)}</td><td class="n" data-l="Total pago">${brl0(o.tot)}</td></tr>`).join(""):`<tr><td colspan="4">Ainda não temos taxas de referência para este tipo. O cálculo acima usa a média de mercado.</td></tr>`;
 }
 function calc(){
@@ -594,7 +597,7 @@ function calc(){
   $("cCred").textContent=brl0(C);$("cPrazo").textContent=n+" meses";
   $("sTot").textContent=brl0(tot);$("sFin").textContent=brl0(totFin);$("sFinN").textContent=nf;$("sEco").textContent=eco>0?brl0(eco):"—";
   const mx=Math.max(tot,totFin);
-  $("cmpT").textContent=eco>0?`Diferença estimada: ${brl0(eco)} a menos no consórcio`:"Consórcio ou financiamento?";
+  $("cmpT").textContent=eco>0?`Diferença estimada: ${brl0(eco)} a menos no consórcio${n!==nf?` (${n} meses, contra ${nf} no financiamento)`:""}`:"Consórcio ou financiamento?";
   $("bars").innerHTML=`
    <div class="bar"><div class="lbl">Consórcio em ${n} meses <span>${brl0(tot)}</span></div><div class="trk"><i class="c1" style="width:${C/mx*100}%"></i><i class="c2" style="width:${(tot-C)/mx*100}%"></i></div></div>
    <div class="bar"><div class="lbl">Financiamento em ${nf} meses <span>${brl0(totFin)}</span></div><div class="trk"><i class="c1" style="width:${C/mx*100}%"></i><i class="c3" style="width:${Math.max(0,totFin-C)/mx*100}%"></i></div></div>
@@ -762,7 +765,7 @@ fShow();
   else if(now<=d("2027-01-15"))m={selo:"🎆 Metas 2027",txt:"2027 chegou: a hora de tirar a meta do papel."};
   if(!m)return;
   $("festaSelo").textContent=m.selo;$("festaTxt").textContent=m.txt;$("festa").hidden=false;$("metas").hidden=false;
-  const ceu=$("ceu"),n=innerWidth<700?12:22;let h="";
+  const ceu=$("ceu"),n=innerWidth<700?6:12;let h="";
   for(let i=0;i<n;i++){const z=8+Math.random()*10;h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;font-size:${z.toFixed(0)}px;animation-duration:${(9+Math.random()*10).toFixed(1)}s;animation-delay:-${(Math.random()*18).toFixed(1)}s;top:${matchMedia("(prefers-reduced-motion: reduce)").matches?(Math.random()*90).toFixed(0)+"%":"-24px"}">★</i>`}
   ceu.innerHTML=h;
   $("metas").addEventListener("click",e=>{const b=e.target.closest("button[data-meta]");if(!b)return;const t=$("fTipo").querySelector(`button[data-id="${b.dataset.meta}"]`);if(t){F.pre=null;t.disabled=false;t.click();px("ViewContent",{content_name:"meta2027",content_category:b.dataset.meta});$("funil").scrollIntoView({behavior:"smooth",block:"start"})}});
@@ -777,7 +780,7 @@ fShow();
   const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!/crios|fxios/i.test(navigator.userAgent);
   const box=$("inst"),nav=$("navApp");
   const later=()=>{box.hidden=true;try{localStorage.setItem("cse-inst",Date.now())}catch(e){}};
-  const show=()=>{if(Date.now()-seen<3*864e5)return;setTimeout(()=>{box.hidden=false},12000)};
+  const show=()=>{if(Date.now()-seen<3*864e5)return;document.addEventListener("cse-enviou",()=>setTimeout(()=>{box.hidden=false},10000),{once:true})};
   const go=async()=>{
     if(dp){dp.prompt();const r=await dp.userChoice;if(r.outcome==="accepted"){(()=>{try{window.fbq&&fbq("trackCustom","InstalouApp")}catch(e){}})();box.hidden=true;nav.hidden=true}dp=null;return}
     if(ios){$("instTxt").innerHTML="Toque em <b style=\"display:inline;font-size:inherit\">Compartilhar</b> e depois em <b style=\"display:inline;font-size:inherit\">Adicionar à Tela de Início</b>.";$("instGo").hidden=true;box.hidden=false}
@@ -802,7 +805,7 @@ if(BC.itens&&BC.itens.length){
   $("bcUf").innerHTML+=[...new Set(BC.itens.map(a=>a.uf).filter(Boolean))].sort().map(u=>`<option>${esc(u)}</option>`).join("");
   $("bcMeta").textContent=`As ${BC.itens.length} administradoras que você pode escolher aqui, com atendimento de parceiros. Dados cadastrais oficiais: ${BC.fonte}, atualizado em ${BC.atualizado}. Toque em uma para receber proposta dela.`;if(BC.itens.length<=20)$("bcUf").hidden=true;
   const draw=()=>{const q=nrm($("bcBusca").value),uf=$("bcUf").value;const L=BC.itens.filter(a=>(!uf||a.uf===uf)&&(!q||nrm((a.marca||"")+" "+a.nome).includes(q)));
-    $("bcGrid").innerHTML=L.slice(0,lim).map(a=>{const w=url0(a.site),t=a.tel?(a.ddd==="800"?`0800 ${esc(a.tel)}`:(a.ddd?`(${esc(a.ddd)}) `:"")+esc(a.tel)):"";return`<article class="adm"><span class="seal">Autorizada pelo Banco Central</span><h3>${esc(a.marca||a.nome)}</h3><span class="small mute">${a.ro?"<b style=\"display:block;color:var(--ink);margin-bottom:2px\">"+esc(a.ro)+"</b>":""}Sede: ${esc(a.cidade)}${a.uf?" – "+esc(a.uf):""}</span><details><summary>Ver dados</summary>${esc(a.nome)}<br>CNPJ ${esc(fCnpj(a.cnpj))}${t?"<br>Telefone "+t:""}${w?`<br><a href="${esc(w)}" rel="noopener nofollow">Site oficial</a>`:""}</details><button type="button" class="rbtn" data-bc="${esc(a.marca||a.nome)}">Quero proposta desta</button></article>`}).join("")||'<p class="mute">Nenhuma administradora encontrada com esse nome.</p>';
+    $("bcGrid").innerHTML=L.slice(0,lim).map(a=>{const w=url0(a.site),fT=x=>String(x).replace(/^(\d{4,5})(\d{4})$/,"$1-$2").replace(/^(\d{3})(\d{4})$/,"$1 $2"),t=a.tel?(a.ddd==="800"?`0800 ${esc(fT(a.tel))}`:(a.ddd?`(${esc(a.ddd)}) `:"")+esc(fT(a.tel))):"";return`<article class="adm"><span class="seal">Autorizada pelo Banco Central</span><h3>${esc(a.marca||a.nome)}</h3><span class="small mute">${a.ro?"<b style=\"display:block;color:var(--ink);margin-bottom:2px\">"+esc(a.ro)+"</b>":""}Sede: ${esc(a.cidade)}${a.uf?" – "+esc(a.uf):""}</span><details><summary>Ver dados</summary>${esc(a.nome)}<br>CNPJ ${esc(fCnpj(a.cnpj))}${t?"<br>Telefone "+t:""}${w?`<br><a href="${esc(w)}" rel="noopener nofollow">Site oficial</a>`:""}</details><button type="button" class="rbtn" data-bc="${esc(a.marca||a.nome)}">Quero proposta desta</button></article>`}).join("")||'<p class="mute">Nenhuma administradora encontrada com esse nome.</p>';
     $("bcMais").hidden=L.length<=lim};
   $("bcBusca").addEventListener("input",()=>{lim=24;draw()});$("bcUf").addEventListener("change",()=>{lim=24;draw()});$("bcMais").addEventListener("click",()=>{lim+=24;draw()});
   $("bcGrid").addEventListener("click",e=>{const b=e.target.closest("[data-bc]");if(!b)return;const a=ADM.find(x=>x.n===b.dataset.bc);if(!a)return;F.pre=a;

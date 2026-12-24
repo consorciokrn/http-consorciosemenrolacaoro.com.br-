@@ -1,7 +1,7 @@
 {
   "name": "Consórcio Sem Enrolação",
   "short_name": "Consórcio",
-  "description": "Simule seu consórcio de moto, carro ou imóvel em 4 toques e compare as administradoras autorizadas pelo Banco Central. Atendimento em toda Rondônia.",
+  "description": "Simule seu consórcio de moto, carro ou imóvel em 4 passos e compare as administradoras autorizadas pelo Banco Central. Atendimento em toda Rondônia.",
   "id": "/",
   "start_url": "/?origem=app",
   "scope": "/",
