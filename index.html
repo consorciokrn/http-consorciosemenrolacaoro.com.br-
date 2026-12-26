@@ -112,6 +112,10 @@ try{const q=new URLSearchParams(location.search);if(q.get("utm_source")==="meta"
 .ceu i{position:absolute;top:-24px;color:#ffd23f;font-style:normal;opacity:.35;animation:cai linear infinite}
 @keyframes cai{to{transform:translateY(110vh) rotate(200deg)}}
 @media(prefers-reduced-motion:reduce){.ceu i{animation:none;top:auto}}
+/* Fogos de Ano Novo (só de 26/12 a 15/01) */
+.ceu svg{position:absolute;overflow:visible;fill:none;stroke-width:3.5;stroke-linecap:round;opacity:0;animation:fogo 4.5s ease-out infinite}
+@keyframes fogo{0%{transform:scale(.1);opacity:0}12%{opacity:.95}45%{transform:scale(1);opacity:.75}70%,100%{transform:scale(1.12) translateY(6px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.ceu svg{animation:none;opacity:.55}}
 .festa{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:0 0 14px}.festa[hidden]{display:none}
 .selo{display:inline-block;background:#ffd23f;color:#0b0b0b;font-weight:800;font-size:14px;padding:6px 14px;border-radius:999px;box-shadow:0 6px 18px -8px rgba(0,0,0,.5)}
 .festaTxt{margin:0;font-weight:700;color:#fff;font-size:clamp(15px,2.2vw,18px)}
@@ -761,12 +765,18 @@ fShow();
   const now=new Date(),d=x=>new Date(x+"T23:59:59-04:00");
   let m=null;
   if(now<=d("2026-12-25"))m={selo:"🎄 Especial de Natal",txt:"Feliz Natal! Presenteie seu futuro: simule sua conquista de 2027."};
-  else if(now<=d("2026-12-31"))m={selo:"🎆 Metas 2027",txt:"2027 está chegando: comece a planejar sua próxima conquista."};
-  else if(now<=d("2027-01-15"))m={selo:"🎆 Metas 2027",txt:"2027 chegou: a hora de tirar a meta do papel."};
+  else if(now<=d("2026-12-31"))m={selo:"🎆 Especial de Ano Novo",txt:"2027 está chegando: comece a planejar sua próxima conquista.",fogos:1};
+  else if(now<=d("2027-01-15"))m={selo:"🎆 Feliz 2027!",txt:"2027 chegou: a hora de tirar a meta do papel.",fogos:1};
   if(!m)return;
   $("festaSelo").textContent=m.selo;$("festaTxt").textContent=m.txt;$("festa").hidden=false;$("metas").hidden=false;
   const ceu=$("ceu"),n=innerWidth<700?6:12;let h="";
   for(let i=0;i<n;i++){const z=8+Math.random()*10;h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;font-size:${z.toFixed(0)}px;animation-duration:${(9+Math.random()*10).toFixed(1)}s;animation-delay:-${(Math.random()*18).toFixed(1)}s;top:${matchMedia("(prefers-reduced-motion: reduce)").matches?(Math.random()*90).toFixed(0)+"%":"-24px"}">★</i>`}
+  if(m.fogos){
+    const raios=Array.from({length:12},(_,k)=>{const a=k*Math.PI/6,f=k%2?.78:1,x=Math.cos(a),y=Math.sin(a);return `M${(x*16).toFixed(1)} ${(y*16).toFixed(1)}L${(x*46*f).toFixed(1)} ${(y*46*f).toFixed(1)}`}).join("");
+    /* posição (direita, topo), tamanho, cor e atraso: longe dos textos, atrás do conteúdo */
+    const F=innerWidth<700?[["8px","14px",74,"#ffd23f",0],["12px","92px",42,"#fff",1.5],["10px","222px",46,"#ff8a7a",2.8]]:[["5%","40px",150,"#ffd23f",0],["17%","150px",96,"#fff",1.5],["3%","250px",110,"#ff8a7a",2.8],["88%","60px",120,"#ffd23f",2.1],["85%","250px",84,"#fff",.8]];
+    h+=F.map(([d,t,w,c,s])=>`<svg viewBox="-50 -50 100 100" width="${w}" height="${w}" stroke="${c}" style="right:${d};top:${t};animation-delay:${s}s"><path d="${raios}"/></svg>`).join("");
+  }
   ceu.innerHTML=h;
   $("metas").addEventListener("click",e=>{const b=e.target.closest("button[data-meta]");if(!b)return;const t=$("fTipo").querySelector(`button[data-id="${b.dataset.meta}"]`);if(t){F.pre=null;t.disabled=false;t.click();px("ViewContent",{content_name:"meta2027",content_category:b.dataset.meta});$("funil").scrollIntoView({behavior:"smooth",block:"start"})}});
 })();
